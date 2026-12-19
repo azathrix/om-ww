@@ -4,13 +4,13 @@
     {
       "id": "wuthering-waves",
       "name": "鸣潮",
-      "version": "0.4.28",
-      "notes": "0.4.28 迁移至独立插件仓库 azathrix/om-ww 并走 GitHub Release 分发：将 37.9 MB 的 echo.onnx 拆出为独立按需依赖（models release assets-echo-v1），插件包 .ompkg 仅保留 Lua 脚本与 313 张模板（体积从 34.6 MB 降至 2.73 MB），内容完整保留 0.4.27 对 OK-WW d555ad0 的 1:1 移植。",
+      "version": "0.4.29",
+      "notes": "0.4.29 修复无音区战斗开战瞬间因缓存帧被提前关闭导致的「画面帧已关闭，不能继续访问」报错（combat.pin_frame 借用保护）；统一任务说明与脚本注释表述为「参考 OK-WW」。",
       "kind": "lua-pack",
       "minEngineVersion": "0.4.4",
       "taskId": "lua-flow-v2",
-      "sha256": "74e79811c37efac78e7a75d94c726503fd20e00d0b04de3a6759b22ddd06f681",
-      "assetUrl": "https://github.com/azathrix/om-ww/releases/download/v0.4.28/wuthering-waves-0.4.28.ompkg",
+      "sha256": "1bc05f64f11be0b5f19df444eb1e753eb62e12bff9db122272b41b9c1c251ab3",
+      "assetUrl": "https://github.com/azathrix/om-ww/releases/download/v0.4.29/wuthering-waves-0.4.29.ompkg",
       "dependencies": [
         {
           "id": "echo-model",
