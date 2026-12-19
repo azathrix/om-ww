@@ -14,6 +14,3 @@ OneManager 鸣潮（Wuthering Waves）单账号 Lua 自动化插件，基于 `om
 node scripts/pack.mjs --out-dir=dist --release-base-url=https://github.com/azathrix/om-ww/releases/download/v<version>
 ```
 
-## 参考来源
-
-部分模板资源、`echo.onnx` 与任务逻辑参考自 [`ok-oldking/ok-wuthering-waves`](https://github.com/ok-oldking/ok-wuthering-waves)（`d555ad0`）。
