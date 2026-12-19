@@ -4,13 +4,13 @@
     {
       "id": "wuthering-waves",
       "name": "鸣潮",
-      "version": "0.4.29",
-      "notes": "0.4.29 修复无音区战斗开战瞬间因缓存帧被提前关闭导致的「画面帧已关闭，不能继续访问」报错（combat.pin_frame 借用保护）；统一任务说明与脚本注释表述为「参考 OK-WW」。",
+      "version": "0.4.30",
+      "notes": "0.4.30 精简插件与任务说明文案；包含 0.4.29 修复无音区战斗开战瞬间「画面帧已关闭，不能继续访问」报错（combat.pin_frame 借用保护）。",
       "kind": "lua-pack",
       "minEngineVersion": "0.4.4",
       "taskId": "lua-flow-v2",
-      "sha256": "1bc05f64f11be0b5f19df444eb1e753eb62e12bff9db122272b41b9c1c251ab3",
-      "assetUrl": "https://github.com/azathrix/om-ww/releases/download/v0.4.29/wuthering-waves-0.4.29.ompkg",
+      "sha256": "f094afb31060531440860b6ec2026b1b7a883ab863235940117490cf10c88484",
+      "assetUrl": "https://github.com/azathrix/om-ww/releases/download/v0.4.30/wuthering-waves-0.4.30.ompkg",
       "dependencies": [
         {
           "id": "echo-model",
