@@ -1,0 +1,4178 @@
+{
+  "schemaVersion": 1,
+  "gameId": "wuthering-waves",
+  "name": "鸣潮",
+  "version": "0.4.28",
+  "minEngineVersion": "0.4.4",
+  "configVersion": 1,
+  "entry": "scripts/main.lua",
+  "taskId": "lua-flow-v2",
+  "description": "鸣潮单账号 Lua 自动化插件（0.4.28：迁移至独立仓库 azathrix/om-ww 并走 GitHub Release 分发，echo.onnx 拆分为独立按需依赖以瘦身插件包）。",
+  "releaseNotes": "0.4.28 迁移至独立插件仓库 azathrix/om-ww 并走 GitHub Release 分发：将 37.9 MB 的 echo.onnx 拆出为独立按需依赖（models release assets-echo-v1），插件包 .ompkg 仅保留 Lua 脚本与 313 张模板（体积从 34.6 MB 降至 2.73 MB），内容完整保留 0.4.27 对 OK-WW d555ad0 的 1:1 移植。",
+  "capabilities": {
+    "capture": [
+      "wgc",
+      "print_window"
+    ],
+    "recommendedCapture": "wgc",
+    "input": [
+      "window_message",
+      "foreground_send_input"
+    ],
+    "recommendedInput": "window_message",
+    "launchOnDemand": true,
+    "resident": true
+  },
+  "client": {
+    "mode": "win32",
+    "executable": "Client-Win64-Shipping.exe",
+    "relativeExecutable": "Client\\Binaries\\Win64\\Client-Win64-Shipping.exe",
+    "launcherExecutable": "Wuthering Waves.exe",
+    "windowClass": "UnrealWindow",
+    "publisher": "广州库洛科技有限公司",
+    "requireSignature": true,
+    "aspectRatio": {
+      "width": 16,
+      "height": 9,
+      "tolerancePx": 4
+    },
+    "uidMaskRect": {
+      "x": 0.879,
+      "y": 0.976,
+      "w": 0.11676,
+      "h": 0.023856
+    },
+    "discover": {
+      "fixedDirs": [
+        "C:\\Wuthering Waves\\Wuthering Waves Game",
+        "D:\\Wuthering Waves\\Wuthering Waves Game",
+        "E:\\Wuthering Waves\\Wuthering Waves Game",
+        "F:\\Wuthering Waves\\Wuthering Waves Game",
+        "C:\\Program Files\\Wuthering Waves\\Wuthering Waves Game",
+        "C:\\Wuthering Waves Game",
+        "D:\\Wuthering Waves Game",
+        "E:\\Wuthering Waves Game",
+        "F:\\Wuthering Waves Game"
+      ],
+      "registryAppPaths": [
+        "Wuthering Waves.exe"
+      ],
+      "uninstallNames": [
+        "KRInstall Wuthering Waves",
+        "Wuthering Waves",
+        "鸣潮"
+      ]
+    },
+    "launch": {
+      "args": [],
+      "timeoutMs": 120000,
+      "allowLuaArgsHook": true
+    },
+    "ready": {
+      "requireVisible": true,
+      "allowShellCloaked": true,
+      "requireFrameUpdate": true
+    }
+  },
+  "dependencies": [
+    {
+      "id": "echo-model",
+      "kind": "onnx-model",
+      "version": "1.0.0",
+      "sha256": "59dd2e9edcefd128baee4839967d830b5c053a79af7a759f0b6b34e0b063e6b5",
+      "sizeBytes": 37907104,
+      "url": "https://github.com/azathrix/om-ww/releases/download/assets-echo-v1/echo.onnx",
+      "required": false
+    }
+  ],
+  "settingsSchema": {
+    "tabs": [
+      {
+        "id": "general",
+        "label": "常规与键位",
+        "fields": [
+          "sampleIntervalMs",
+          "stepTimeoutMs",
+          "loginTimeoutMs",
+          "guideKey",
+          "backKey",
+          "radioKey",
+          "skillKey",
+          "liberationKey",
+          "echoKey",
+          "toolKey",
+          "jumpKey",
+          "dodgeKey",
+          "wheelKey",
+          "interactKey",
+          "bagKey",
+          "mapKey",
+          "checkMonthlyCard",
+          "monthlyCardTime",
+          "useEchoBoxFallback",
+          "useLiberation",
+          "autoLock",
+          "checkLevitator",
+          "switchHealer"
+        ]
+      },
+      {
+        "id": "teams",
+        "label": "配队管理",
+        "fields": [
+          "team1Name",
+          "team1Slot1",
+          "team1Slot2",
+          "team1Slot3",
+          "team1Mode",
+          "team1AutoLock",
+          "team2Name",
+          "team2Slot1",
+          "team2Slot2",
+          "team2Slot3",
+          "team2Mode",
+          "team2AutoLock",
+          "team3Name",
+          "team3Slot1",
+          "team3Slot2",
+          "team3Slot3",
+          "team3Mode",
+          "team3AutoLock",
+          "charIunoC6",
+          "charRocciaC6",
+          "charChisaDps",
+          "charSuomingDps"
+        ]
+      },
+      {
+        "id": "combat_scripts",
+        "label": "自定义战斗脚本",
+        "fields": [
+          "team1Axis",
+          "team2Axis",
+          "team3Axis",
+          "charScriptOverrides"
+        ]
+      },
+      {
+        "id": "resident",
+        "label": "常驻辅助默认",
+        "fields": [
+          "residentAutoCombat",
+          "residentAutoPickup",
+          "residentPickupBlacklist",
+          "residentAutoSkipDialog",
+          "residentAutoMonthlyCard",
+          "residentAutoConfirmTravel"
+        ]
+      }
+    ],
+    "fields": [
+      {
+        "key": "sampleIntervalMs",
+        "label": "识别间隔",
+        "type": "integer",
+        "default": 500,
+        "min": 100,
+        "max": 3000,
+        "step": 50,
+        "unit": "ms",
+        "group": "识别与超时",
+        "help": "画面稳定性复核与轮询识别的时间间隔。"
+      },
+      {
+        "key": "stepTimeoutMs",
+        "label": "单步等待超时",
+        "type": "integer",
+        "default": 12000,
+        "min": 3000,
+        "max": 60000,
+        "step": 500,
+        "unit": "ms",
+        "group": "识别与超时",
+        "help": "页面切换或领取回执的最大等待时长。"
+      },
+      {
+        "key": "loginTimeoutMs",
+        "label": "冷启动登录超时",
+        "type": "integer",
+        "default": 120000,
+        "min": 10000,
+        "max": 600000,
+        "step": 5000,
+        "unit": "ms",
+        "group": "识别与超时",
+        "help": "冷启动等待加载、自动登录并进入大世界的最大等待时长。"
+      },
+      {
+        "key": "guideKey",
+        "label": "索拉指南快捷键",
+        "type": "hotkey",
+        "default": "F2",
+        "group": "游戏热键",
+        "help": "在大世界打开索拉指南的快捷键。"
+      },
+      {
+        "key": "backKey",
+        "label": "返回/退出菜单键",
+        "type": "hotkey",
+        "default": "ESC",
+        "group": "游戏热键",
+        "help": "关闭弹窗或退出当前菜单界面的快捷键。"
+      },
+      {
+        "key": "radioKey",
+        "label": "先约电台快捷键",
+        "type": "hotkey",
+        "default": "F4",
+        "group": "游戏热键",
+        "help": "在大世界打开先约电台的快捷键。"
+      },
+      {
+        "key": "skillKey",
+        "label": "共鸣技能键",
+        "type": "hotkey",
+        "default": "E",
+        "group": "游戏热键",
+        "help": "战斗中施放共鸣技能的按键。"
+      },
+      {
+        "key": "liberationKey",
+        "label": "共鸣解放键",
+        "type": "hotkey",
+        "default": "R",
+        "group": "游戏热键",
+        "help": "战斗中施放共鸣解放的按键。"
+      },
+      {
+        "key": "echoKey",
+        "label": "声骸技能键",
+        "type": "hotkey",
+        "default": "Q",
+        "group": "游戏热键",
+        "help": "战斗中施放声骸技能的按键。"
+      },
+      {
+        "key": "interactKey",
+        "label": "交互键",
+        "type": "hotkey",
+        "default": "F",
+        "group": "游戏热键",
+        "help": "拾取、吸收声骸与开启副本挑战的交互按键。"
+      },
+      {
+        "key": "bagKey",
+        "label": "背包快捷键",
+        "type": "hotkey",
+        "default": "B",
+        "group": "游戏热键",
+        "help": "在大世界打开背包的快捷键。"
+      },
+      {
+        "key": "toolKey",
+        "label": "探索工具键",
+        "type": "hotkey",
+        "default": "T",
+        "group": "游戏热键",
+        "help": "施放探索工具（如钩索/翱翔翼）的快捷键。"
+      },
+      {
+        "key": "jumpKey",
+        "label": "跳跃键",
+        "type": "hotkey",
+        "default": "SPACE",
+        "group": "游戏热键",
+        "help": "角色跳跃按键。"
+      },
+      {
+        "key": "dodgeKey",
+        "label": "闪避键",
+        "type": "hotkey",
+        "default": "LSHIFT",
+        "group": "游戏热键",
+        "help": "角色闪避/疾跑按键。"
+      },
+      {
+        "key": "wheelKey",
+        "label": "探索轮盘键",
+        "type": "hotkey",
+        "default": "TAB",
+        "group": "游戏热键",
+        "help": "打开探索工具轮盘的快捷键。"
+      },
+      {
+        "key": "mapKey",
+        "label": "大地图快捷键",
+        "type": "hotkey",
+        "default": "M",
+        "group": "游戏热键",
+        "help": "打开大地图的快捷键。"
+      },
+      {
+        "key": "checkMonthlyCard",
+        "label": "检测月卡弹窗",
+        "type": "boolean",
+        "default": true,
+        "group": "月卡与战斗选项",
+        "help": "在每日刷新时刻前后自动等待并关闭月卡弹窗，避免中断任务。"
+      },
+      {
+        "key": "monthlyCardTime",
+        "label": "月卡刷新小时",
+        "type": "integer",
+        "default": 4,
+        "min": 1,
+        "max": 24,
+        "step": 1,
+        "group": "月卡与战斗选项",
+        "help": "本地时间月卡弹窗出现的小时（1-24）。"
+      },
+      {
+        "key": "useEchoBoxFallback",
+        "label": "活跃度不足时使用声骸箱",
+        "type": "boolean",
+        "default": false,
+        "group": "月卡与战斗选项",
+        "help": "日常活跃度低于 100 且符合条件时使用背包「特殊」页的声骸箱补分。"
+      },
+      {
+        "key": "useLiberation",
+        "label": "战斗中自动施放共鸣解放",
+        "type": "boolean",
+        "default": true,
+        "group": "月卡与战斗选项",
+        "help": "关闭后战斗中不主动按 R 施放共鸣解放。"
+      },
+      {
+        "key": "autoLock",
+        "label": "战斗中自动锁定目标",
+        "type": "boolean",
+        "default": true,
+        "group": "月卡与战斗选项",
+        "help": "关闭后自动战斗不主动按中键锁敌。"
+      },
+      {
+        "key": "checkLevitator",
+        "label": "检查浮游/翱翔工具",
+        "type": "boolean",
+        "default": true,
+        "group": "月卡与战斗选项",
+        "help": "进入战斗时检测是否装备浮游翼/翱翔翼。"
+      },
+      {
+        "key": "switchHealer",
+        "label": "进出战自动切奶妈",
+        "type": "boolean",
+        "default": true,
+        "group": "月卡与战斗选项",
+        "help": "自动战斗结束时是否优先切回治疗位。"
+      },
+      {
+        "key": "team1Name",
+        "label": "配队 1 名称",
+        "type": "string",
+        "default": "主力队",
+        "group": "配队 1（主力队）",
+        "help": "用于区分多套配队的显示名称。"
+      },
+      {
+        "key": "team1Slot1",
+        "label": "1 号位角色",
+        "type": "select",
+        "default": "generic",
+        "group": "配队 1（主力队）",
+        "help": "智能轮换模式下 1 号位角色策略。",
+        "options": [
+          {
+            "value": "generic",
+            "label": "通用角色"
+          },
+          {
+            "value": "aalto",
+            "label": "秋水"
+          },
+          {
+            "value": "yangyang",
+            "label": "秧秧"
+          },
+          {
+            "value": "yangyang_sp",
+            "label": "秧秧·玄翎"
+          },
+          {
+            "value": "yinlin",
+            "label": "吟霖"
+          },
+          {
+            "value": "verina",
+            "label": "维里奈"
+          },
+          {
+            "value": "shorekeeper",
+            "label": "守岸人"
+          },
+          {
+            "value": "suisui",
+            "label": "穗穗"
+          },
+          {
+            "value": "taoqi",
+            "label": "桃祈"
+          },
+          {
+            "value": "rover",
+            "label": "漂泊者"
+          },
+          {
+            "value": "encore",
+            "label": "安可"
+          },
+          {
+            "value": "jianxin",
+            "label": "鉴心"
+          },
+          {
+            "value": "sanhua",
+            "label": "散华"
+          },
+          {
+            "value": "jinhsi",
+            "label": "今汐"
+          },
+          {
+            "value": "yuanwu",
+            "label": "渊武"
+          },
+          {
+            "value": "changli",
+            "label": "长离"
+          },
+          {
+            "value": "chixia",
+            "label": "炽霞"
+          },
+          {
+            "value": "danjin",
+            "label": "丹瑾"
+          },
+          {
+            "value": "baizhi",
+            "label": "白芷"
+          },
+          {
+            "value": "calcharo",
+            "label": "卡卡罗"
+          },
+          {
+            "value": "jiyan",
+            "label": "忌炎"
+          },
+          {
+            "value": "lingyang",
+            "label": "凌阳"
+          },
+          {
+            "value": "mortefi",
+            "label": "莫特斐"
+          },
+          {
+            "value": "zhezhi",
+            "label": "折枝"
+          },
+          {
+            "value": "xiangliyao",
+            "label": "相里要"
+          },
+          {
+            "value": "camellya",
+            "label": "椿"
+          },
+          {
+            "value": "youhu",
+            "label": "釉瑚"
+          },
+          {
+            "value": "carlotta",
+            "label": "珂莱塔"
+          },
+          {
+            "value": "roccia",
+            "label": "洛可可"
+          },
+          {
+            "value": "phoebe",
+            "label": "菲比"
+          },
+          {
+            "value": "brant",
+            "label": "布兰特"
+          },
+          {
+            "value": "cantarella",
+            "label": "坎特蕾拉"
+          },
+          {
+            "value": "zani",
+            "label": "赞妮"
+          },
+          {
+            "value": "ciaccona",
+            "label": "夏空"
+          },
+          {
+            "value": "cartethyia",
+            "label": "卡提希娅"
+          },
+          {
+            "value": "lupa",
+            "label": "露帕"
+          },
+          {
+            "value": "phrolova",
+            "label": "弗洛洛"
+          },
+          {
+            "value": "augusta",
+            "label": "奥古斯塔"
+          },
+          {
+            "value": "iuno",
+            "label": "尤诺"
+          },
+          {
+            "value": "galbrena",
+            "label": "嘉贝莉娜"
+          },
+          {
+            "value": "qiuyuan",
+            "label": "仇远"
+          },
+          {
+            "value": "chisa",
+            "label": "千咲"
+          },
+          {
+            "value": "denia",
+            "label": "德妮娅"
+          },
+          {
+            "value": "buling",
+            "label": "卜灵"
+          },
+          {
+            "value": "lynae",
+            "label": "琳奈"
+          },
+          {
+            "value": "mornye",
+            "label": "莫宁"
+          },
+          {
+            "value": "aemeath",
+            "label": "艾米丝"
+          },
+          {
+            "value": "sigrika",
+            "label": "西格莉卡"
+          },
+          {
+            "value": "luuk",
+            "label": "卢赫西"
+          },
+          {
+            "value": "hiyuki",
+            "label": "绯雪"
+          },
+          {
+            "value": "lucilla",
+            "label": "露西拉"
+          },
+          {
+            "value": "lucy",
+            "label": "露西"
+          },
+          {
+            "value": "lumi",
+            "label": "灯灯"
+          },
+          {
+            "value": "rebecca",
+            "label": "瑞贝卡"
+          },
+          {
+            "value": "qingxiao",
+            "label": "青宵"
+          },
+          {
+            "value": "jingran",
+            "label": "景然"
+          },
+          {
+            "value": "hsin",
+            "label": "心"
+          },
+          {
+            "value": "suoming",
+            "label": "锁明"
+          },
+          {
+            "value": "lily",
+            "label": "莉莉"
+          }
+        ]
+      },
+      {
+        "key": "team1Slot2",
+        "label": "2 号位角色",
+        "type": "select",
+        "default": "sanhua",
+        "group": "配队 1（主力队）",
+        "help": "智能轮换模式下 2 号位角色策略。",
+        "options": [
+          {
+            "value": "generic",
+            "label": "通用角色"
+          },
+          {
+            "value": "aalto",
+            "label": "秋水"
+          },
+          {
+            "value": "yangyang",
+            "label": "秧秧"
+          },
+          {
+            "value": "yangyang_sp",
+            "label": "秧秧·玄翎"
+          },
+          {
+            "value": "yinlin",
+            "label": "吟霖"
+          },
+          {
+            "value": "verina",
+            "label": "维里奈"
+          },
+          {
+            "value": "shorekeeper",
+            "label": "守岸人"
+          },
+          {
+            "value": "suisui",
+            "label": "穗穗"
+          },
+          {
+            "value": "taoqi",
+            "label": "桃祈"
+          },
+          {
+            "value": "rover",
+            "label": "漂泊者"
+          },
+          {
+            "value": "encore",
+            "label": "安可"
+          },
+          {
+            "value": "jianxin",
+            "label": "鉴心"
+          },
+          {
+            "value": "sanhua",
+            "label": "散华"
+          },
+          {
+            "value": "jinhsi",
+            "label": "今汐"
+          },
+          {
+            "value": "yuanwu",
+            "label": "渊武"
+          },
+          {
+            "value": "changli",
+            "label": "长离"
+          },
+          {
+            "value": "chixia",
+            "label": "炽霞"
+          },
+          {
+            "value": "danjin",
+            "label": "丹瑾"
+          },
+          {
+            "value": "baizhi",
+            "label": "白芷"
+          },
+          {
+            "value": "calcharo",
+            "label": "卡卡罗"
+          },
+          {
+            "value": "jiyan",
+            "label": "忌炎"
+          },
+          {
+            "value": "lingyang",
+            "label": "凌阳"
+          },
+          {
+            "value": "mortefi",
+            "label": "莫特斐"
+          },
+          {
+            "value": "zhezhi",
+            "label": "折枝"
+          },
+          {
+            "value": "xiangliyao",
+            "label": "相里要"
+          },
+          {
+            "value": "camellya",
+            "label": "椿"
+          },
+          {
+            "value": "youhu",
+            "label": "釉瑚"
+          },
+          {
+            "value": "carlotta",
+            "label": "珂莱塔"
+          },
+          {
+            "value": "roccia",
+            "label": "洛可可"
+          },
+          {
+            "value": "phoebe",
+            "label": "菲比"
+          },
+          {
+            "value": "brant",
+            "label": "布兰特"
+          },
+          {
+            "value": "cantarella",
+            "label": "坎特蕾拉"
+          },
+          {
+            "value": "zani",
+            "label": "赞妮"
+          },
+          {
+            "value": "ciaccona",
+            "label": "夏空"
+          },
+          {
+            "value": "cartethyia",
+            "label": "卡提希娅"
+          },
+          {
+            "value": "lupa",
+            "label": "露帕"
+          },
+          {
+            "value": "phrolova",
+            "label": "弗洛洛"
+          },
+          {
+            "value": "augusta",
+            "label": "奥古斯塔"
+          },
+          {
+            "value": "iuno",
+            "label": "尤诺"
+          },
+          {
+            "value": "galbrena",
+            "label": "嘉贝莉娜"
+          },
+          {
+            "value": "qiuyuan",
+            "label": "仇远"
+          },
+          {
+            "value": "chisa",
+            "label": "千咲"
+          },
+          {
+            "value": "denia",
+            "label": "德妮娅"
+          },
+          {
+            "value": "buling",
+            "label": "卜灵"
+          },
+          {
+            "value": "lynae",
+            "label": "琳奈"
+          },
+          {
+            "value": "mornye",
+            "label": "莫宁"
+          },
+          {
+            "value": "aemeath",
+            "label": "艾米丝"
+          },
+          {
+            "value": "sigrika",
+            "label": "西格莉卡"
+          },
+          {
+            "value": "luuk",
+            "label": "卢赫西"
+          },
+          {
+            "value": "hiyuki",
+            "label": "绯雪"
+          },
+          {
+            "value": "lucilla",
+            "label": "露西拉"
+          },
+          {
+            "value": "lucy",
+            "label": "露西"
+          },
+          {
+            "value": "lumi",
+            "label": "灯灯"
+          },
+          {
+            "value": "rebecca",
+            "label": "瑞贝卡"
+          },
+          {
+            "value": "qingxiao",
+            "label": "青宵"
+          },
+          {
+            "value": "jingran",
+            "label": "景然"
+          },
+          {
+            "value": "hsin",
+            "label": "心"
+          },
+          {
+            "value": "suoming",
+            "label": "锁明"
+          },
+          {
+            "value": "lily",
+            "label": "莉莉"
+          }
+        ]
+      },
+      {
+        "key": "team1Slot3",
+        "label": "3 号位角色",
+        "type": "select",
+        "default": "verina",
+        "group": "配队 1（主力队）",
+        "help": "智能轮换模式下 3 号位角色策略。",
+        "options": [
+          {
+            "value": "generic",
+            "label": "通用角色"
+          },
+          {
+            "value": "aalto",
+            "label": "秋水"
+          },
+          {
+            "value": "yangyang",
+            "label": "秧秧"
+          },
+          {
+            "value": "yangyang_sp",
+            "label": "秧秧·玄翎"
+          },
+          {
+            "value": "yinlin",
+            "label": "吟霖"
+          },
+          {
+            "value": "verina",
+            "label": "维里奈"
+          },
+          {
+            "value": "shorekeeper",
+            "label": "守岸人"
+          },
+          {
+            "value": "suisui",
+            "label": "穗穗"
+          },
+          {
+            "value": "taoqi",
+            "label": "桃祈"
+          },
+          {
+            "value": "rover",
+            "label": "漂泊者"
+          },
+          {
+            "value": "encore",
+            "label": "安可"
+          },
+          {
+            "value": "jianxin",
+            "label": "鉴心"
+          },
+          {
+            "value": "sanhua",
+            "label": "散华"
+          },
+          {
+            "value": "jinhsi",
+            "label": "今汐"
+          },
+          {
+            "value": "yuanwu",
+            "label": "渊武"
+          },
+          {
+            "value": "changli",
+            "label": "长离"
+          },
+          {
+            "value": "chixia",
+            "label": "炽霞"
+          },
+          {
+            "value": "danjin",
+            "label": "丹瑾"
+          },
+          {
+            "value": "baizhi",
+            "label": "白芷"
+          },
+          {
+            "value": "calcharo",
+            "label": "卡卡罗"
+          },
+          {
+            "value": "jiyan",
+            "label": "忌炎"
+          },
+          {
+            "value": "lingyang",
+            "label": "凌阳"
+          },
+          {
+            "value": "mortefi",
+            "label": "莫特斐"
+          },
+          {
+            "value": "zhezhi",
+            "label": "折枝"
+          },
+          {
+            "value": "xiangliyao",
+            "label": "相里要"
+          },
+          {
+            "value": "camellya",
+            "label": "椿"
+          },
+          {
+            "value": "youhu",
+            "label": "釉瑚"
+          },
+          {
+            "value": "carlotta",
+            "label": "珂莱塔"
+          },
+          {
+            "value": "roccia",
+            "label": "洛可可"
+          },
+          {
+            "value": "phoebe",
+            "label": "菲比"
+          },
+          {
+            "value": "brant",
+            "label": "布兰特"
+          },
+          {
+            "value": "cantarella",
+            "label": "坎特蕾拉"
+          },
+          {
+            "value": "zani",
+            "label": "赞妮"
+          },
+          {
+            "value": "ciaccona",
+            "label": "夏空"
+          },
+          {
+            "value": "cartethyia",
+            "label": "卡提希娅"
+          },
+          {
+            "value": "lupa",
+            "label": "露帕"
+          },
+          {
+            "value": "phrolova",
+            "label": "弗洛洛"
+          },
+          {
+            "value": "augusta",
+            "label": "奥古斯塔"
+          },
+          {
+            "value": "iuno",
+            "label": "尤诺"
+          },
+          {
+            "value": "galbrena",
+            "label": "嘉贝莉娜"
+          },
+          {
+            "value": "qiuyuan",
+            "label": "仇远"
+          },
+          {
+            "value": "chisa",
+            "label": "千咲"
+          },
+          {
+            "value": "denia",
+            "label": "德妮娅"
+          },
+          {
+            "value": "buling",
+            "label": "卜灵"
+          },
+          {
+            "value": "lynae",
+            "label": "琳奈"
+          },
+          {
+            "value": "mornye",
+            "label": "莫宁"
+          },
+          {
+            "value": "aemeath",
+            "label": "艾米丝"
+          },
+          {
+            "value": "sigrika",
+            "label": "西格莉卡"
+          },
+          {
+            "value": "luuk",
+            "label": "卢赫西"
+          },
+          {
+            "value": "hiyuki",
+            "label": "绯雪"
+          },
+          {
+            "value": "lucilla",
+            "label": "露西拉"
+          },
+          {
+            "value": "lucy",
+            "label": "露西"
+          },
+          {
+            "value": "lumi",
+            "label": "灯灯"
+          },
+          {
+            "value": "rebecca",
+            "label": "瑞贝卡"
+          },
+          {
+            "value": "qingxiao",
+            "label": "青宵"
+          },
+          {
+            "value": "jingran",
+            "label": "景然"
+          },
+          {
+            "value": "hsin",
+            "label": "心"
+          },
+          {
+            "value": "suoming",
+            "label": "锁明"
+          },
+          {
+            "value": "lily",
+            "label": "莉莉"
+          }
+        ]
+      },
+      {
+        "key": "team1Mode",
+        "label": "战斗模式",
+        "type": "select",
+        "default": "smart",
+        "group": "配队 1（主力队）",
+        "help": "smart 按编队角色策略轮换；custom 按「自定义战斗脚本」标签页中对应队伍的战斗轴执行。",
+        "options": [
+          {
+            "value": "smart",
+            "label": "智能角色轮换 (smart)"
+          },
+          {
+            "value": "custom",
+            "label": "自定义战斗轴 (custom)"
+          }
+        ]
+      },
+      {
+        "key": "team1AutoLock",
+        "label": "入场中键锁敌",
+        "type": "boolean",
+        "default": true,
+        "group": "配队 1（主力队）",
+        "help": "该配队进入战斗时是否自动发送鼠标中键锁敌。"
+      },
+      {
+        "key": "team2Name",
+        "label": "配队 2 名称",
+        "type": "string",
+        "default": "副队",
+        "group": "配队 2（副队）",
+        "help": "用于区分多套配队的显示名称。"
+      },
+      {
+        "key": "team2Slot1",
+        "label": "1 号位角色",
+        "type": "select",
+        "default": "generic",
+        "group": "配队 2（副队）",
+        "help": "智能轮换模式下 1 号位角色策略。",
+        "options": [
+          {
+            "value": "generic",
+            "label": "通用角色"
+          },
+          {
+            "value": "aalto",
+            "label": "秋水"
+          },
+          {
+            "value": "yangyang",
+            "label": "秧秧"
+          },
+          {
+            "value": "yangyang_sp",
+            "label": "秧秧·玄翎"
+          },
+          {
+            "value": "yinlin",
+            "label": "吟霖"
+          },
+          {
+            "value": "verina",
+            "label": "维里奈"
+          },
+          {
+            "value": "shorekeeper",
+            "label": "守岸人"
+          },
+          {
+            "value": "suisui",
+            "label": "穗穗"
+          },
+          {
+            "value": "taoqi",
+            "label": "桃祈"
+          },
+          {
+            "value": "rover",
+            "label": "漂泊者"
+          },
+          {
+            "value": "encore",
+            "label": "安可"
+          },
+          {
+            "value": "jianxin",
+            "label": "鉴心"
+          },
+          {
+            "value": "sanhua",
+            "label": "散华"
+          },
+          {
+            "value": "jinhsi",
+            "label": "今汐"
+          },
+          {
+            "value": "yuanwu",
+            "label": "渊武"
+          },
+          {
+            "value": "changli",
+            "label": "长离"
+          },
+          {
+            "value": "chixia",
+            "label": "炽霞"
+          },
+          {
+            "value": "danjin",
+            "label": "丹瑾"
+          },
+          {
+            "value": "baizhi",
+            "label": "白芷"
+          },
+          {
+            "value": "calcharo",
+            "label": "卡卡罗"
+          },
+          {
+            "value": "jiyan",
+            "label": "忌炎"
+          },
+          {
+            "value": "lingyang",
+            "label": "凌阳"
+          },
+          {
+            "value": "mortefi",
+            "label": "莫特斐"
+          },
+          {
+            "value": "zhezhi",
+            "label": "折枝"
+          },
+          {
+            "value": "xiangliyao",
+            "label": "相里要"
+          },
+          {
+            "value": "camellya",
+            "label": "椿"
+          },
+          {
+            "value": "youhu",
+            "label": "釉瑚"
+          },
+          {
+            "value": "carlotta",
+            "label": "珂莱塔"
+          },
+          {
+            "value": "roccia",
+            "label": "洛可可"
+          },
+          {
+            "value": "phoebe",
+            "label": "菲比"
+          },
+          {
+            "value": "brant",
+            "label": "布兰特"
+          },
+          {
+            "value": "cantarella",
+            "label": "坎特蕾拉"
+          },
+          {
+            "value": "zani",
+            "label": "赞妮"
+          },
+          {
+            "value": "ciaccona",
+            "label": "夏空"
+          },
+          {
+            "value": "cartethyia",
+            "label": "卡提希娅"
+          },
+          {
+            "value": "lupa",
+            "label": "露帕"
+          },
+          {
+            "value": "phrolova",
+            "label": "弗洛洛"
+          },
+          {
+            "value": "augusta",
+            "label": "奥古斯塔"
+          },
+          {
+            "value": "iuno",
+            "label": "尤诺"
+          },
+          {
+            "value": "galbrena",
+            "label": "嘉贝莉娜"
+          },
+          {
+            "value": "qiuyuan",
+            "label": "仇远"
+          },
+          {
+            "value": "chisa",
+            "label": "千咲"
+          },
+          {
+            "value": "denia",
+            "label": "德妮娅"
+          },
+          {
+            "value": "buling",
+            "label": "卜灵"
+          },
+          {
+            "value": "lynae",
+            "label": "琳奈"
+          },
+          {
+            "value": "mornye",
+            "label": "莫宁"
+          },
+          {
+            "value": "aemeath",
+            "label": "艾米丝"
+          },
+          {
+            "value": "sigrika",
+            "label": "西格莉卡"
+          },
+          {
+            "value": "luuk",
+            "label": "卢赫西"
+          },
+          {
+            "value": "hiyuki",
+            "label": "绯雪"
+          },
+          {
+            "value": "lucilla",
+            "label": "露西拉"
+          },
+          {
+            "value": "lucy",
+            "label": "露西"
+          },
+          {
+            "value": "lumi",
+            "label": "灯灯"
+          },
+          {
+            "value": "rebecca",
+            "label": "瑞贝卡"
+          },
+          {
+            "value": "qingxiao",
+            "label": "青宵"
+          },
+          {
+            "value": "jingran",
+            "label": "景然"
+          },
+          {
+            "value": "hsin",
+            "label": "心"
+          },
+          {
+            "value": "suoming",
+            "label": "锁明"
+          },
+          {
+            "value": "lily",
+            "label": "莉莉"
+          }
+        ]
+      },
+      {
+        "key": "team2Slot2",
+        "label": "2 号位角色",
+        "type": "select",
+        "default": "generic",
+        "group": "配队 2（副队）",
+        "help": "智能轮换模式下 2 号位角色策略。",
+        "options": [
+          {
+            "value": "generic",
+            "label": "通用角色"
+          },
+          {
+            "value": "aalto",
+            "label": "秋水"
+          },
+          {
+            "value": "yangyang",
+            "label": "秧秧"
+          },
+          {
+            "value": "yangyang_sp",
+            "label": "秧秧·玄翎"
+          },
+          {
+            "value": "yinlin",
+            "label": "吟霖"
+          },
+          {
+            "value": "verina",
+            "label": "维里奈"
+          },
+          {
+            "value": "shorekeeper",
+            "label": "守岸人"
+          },
+          {
+            "value": "suisui",
+            "label": "穗穗"
+          },
+          {
+            "value": "taoqi",
+            "label": "桃祈"
+          },
+          {
+            "value": "rover",
+            "label": "漂泊者"
+          },
+          {
+            "value": "encore",
+            "label": "安可"
+          },
+          {
+            "value": "jianxin",
+            "label": "鉴心"
+          },
+          {
+            "value": "sanhua",
+            "label": "散华"
+          },
+          {
+            "value": "jinhsi",
+            "label": "今汐"
+          },
+          {
+            "value": "yuanwu",
+            "label": "渊武"
+          },
+          {
+            "value": "changli",
+            "label": "长离"
+          },
+          {
+            "value": "chixia",
+            "label": "炽霞"
+          },
+          {
+            "value": "danjin",
+            "label": "丹瑾"
+          },
+          {
+            "value": "baizhi",
+            "label": "白芷"
+          },
+          {
+            "value": "calcharo",
+            "label": "卡卡罗"
+          },
+          {
+            "value": "jiyan",
+            "label": "忌炎"
+          },
+          {
+            "value": "lingyang",
+            "label": "凌阳"
+          },
+          {
+            "value": "mortefi",
+            "label": "莫特斐"
+          },
+          {
+            "value": "zhezhi",
+            "label": "折枝"
+          },
+          {
+            "value": "xiangliyao",
+            "label": "相里要"
+          },
+          {
+            "value": "camellya",
+            "label": "椿"
+          },
+          {
+            "value": "youhu",
+            "label": "釉瑚"
+          },
+          {
+            "value": "carlotta",
+            "label": "珂莱塔"
+          },
+          {
+            "value": "roccia",
+            "label": "洛可可"
+          },
+          {
+            "value": "phoebe",
+            "label": "菲比"
+          },
+          {
+            "value": "brant",
+            "label": "布兰特"
+          },
+          {
+            "value": "cantarella",
+            "label": "坎特蕾拉"
+          },
+          {
+            "value": "zani",
+            "label": "赞妮"
+          },
+          {
+            "value": "ciaccona",
+            "label": "夏空"
+          },
+          {
+            "value": "cartethyia",
+            "label": "卡提希娅"
+          },
+          {
+            "value": "lupa",
+            "label": "露帕"
+          },
+          {
+            "value": "phrolova",
+            "label": "弗洛洛"
+          },
+          {
+            "value": "augusta",
+            "label": "奥古斯塔"
+          },
+          {
+            "value": "iuno",
+            "label": "尤诺"
+          },
+          {
+            "value": "galbrena",
+            "label": "嘉贝莉娜"
+          },
+          {
+            "value": "qiuyuan",
+            "label": "仇远"
+          },
+          {
+            "value": "chisa",
+            "label": "千咲"
+          },
+          {
+            "value": "denia",
+            "label": "德妮娅"
+          },
+          {
+            "value": "buling",
+            "label": "卜灵"
+          },
+          {
+            "value": "lynae",
+            "label": "琳奈"
+          },
+          {
+            "value": "mornye",
+            "label": "莫宁"
+          },
+          {
+            "value": "aemeath",
+            "label": "艾米丝"
+          },
+          {
+            "value": "sigrika",
+            "label": "西格莉卡"
+          },
+          {
+            "value": "luuk",
+            "label": "卢赫西"
+          },
+          {
+            "value": "hiyuki",
+            "label": "绯雪"
+          },
+          {
+            "value": "lucilla",
+            "label": "露西拉"
+          },
+          {
+            "value": "lucy",
+            "label": "露西"
+          },
+          {
+            "value": "lumi",
+            "label": "灯灯"
+          },
+          {
+            "value": "rebecca",
+            "label": "瑞贝卡"
+          },
+          {
+            "value": "qingxiao",
+            "label": "青宵"
+          },
+          {
+            "value": "jingran",
+            "label": "景然"
+          },
+          {
+            "value": "hsin",
+            "label": "心"
+          },
+          {
+            "value": "suoming",
+            "label": "锁明"
+          },
+          {
+            "value": "lily",
+            "label": "莉莉"
+          }
+        ]
+      },
+      {
+        "key": "team2Slot3",
+        "label": "3 号位角色",
+        "type": "select",
+        "default": "verina",
+        "group": "配队 2（副队）",
+        "help": "智能轮换模式下 3 号位角色策略。",
+        "options": [
+          {
+            "value": "generic",
+            "label": "通用角色"
+          },
+          {
+            "value": "aalto",
+            "label": "秋水"
+          },
+          {
+            "value": "yangyang",
+            "label": "秧秧"
+          },
+          {
+            "value": "yangyang_sp",
+            "label": "秧秧·玄翎"
+          },
+          {
+            "value": "yinlin",
+            "label": "吟霖"
+          },
+          {
+            "value": "verina",
+            "label": "维里奈"
+          },
+          {
+            "value": "shorekeeper",
+            "label": "守岸人"
+          },
+          {
+            "value": "suisui",
+            "label": "穗穗"
+          },
+          {
+            "value": "taoqi",
+            "label": "桃祈"
+          },
+          {
+            "value": "rover",
+            "label": "漂泊者"
+          },
+          {
+            "value": "encore",
+            "label": "安可"
+          },
+          {
+            "value": "jianxin",
+            "label": "鉴心"
+          },
+          {
+            "value": "sanhua",
+            "label": "散华"
+          },
+          {
+            "value": "jinhsi",
+            "label": "今汐"
+          },
+          {
+            "value": "yuanwu",
+            "label": "渊武"
+          },
+          {
+            "value": "changli",
+            "label": "长离"
+          },
+          {
+            "value": "chixia",
+            "label": "炽霞"
+          },
+          {
+            "value": "danjin",
+            "label": "丹瑾"
+          },
+          {
+            "value": "baizhi",
+            "label": "白芷"
+          },
+          {
+            "value": "calcharo",
+            "label": "卡卡罗"
+          },
+          {
+            "value": "jiyan",
+            "label": "忌炎"
+          },
+          {
+            "value": "lingyang",
+            "label": "凌阳"
+          },
+          {
+            "value": "mortefi",
+            "label": "莫特斐"
+          },
+          {
+            "value": "zhezhi",
+            "label": "折枝"
+          },
+          {
+            "value": "xiangliyao",
+            "label": "相里要"
+          },
+          {
+            "value": "camellya",
+            "label": "椿"
+          },
+          {
+            "value": "youhu",
+            "label": "釉瑚"
+          },
+          {
+            "value": "carlotta",
+            "label": "珂莱塔"
+          },
+          {
+            "value": "roccia",
+            "label": "洛可可"
+          },
+          {
+            "value": "phoebe",
+            "label": "菲比"
+          },
+          {
+            "value": "brant",
+            "label": "布兰特"
+          },
+          {
+            "value": "cantarella",
+            "label": "坎特蕾拉"
+          },
+          {
+            "value": "zani",
+            "label": "赞妮"
+          },
+          {
+            "value": "ciaccona",
+            "label": "夏空"
+          },
+          {
+            "value": "cartethyia",
+            "label": "卡提希娅"
+          },
+          {
+            "value": "lupa",
+            "label": "露帕"
+          },
+          {
+            "value": "phrolova",
+            "label": "弗洛洛"
+          },
+          {
+            "value": "augusta",
+            "label": "奥古斯塔"
+          },
+          {
+            "value": "iuno",
+            "label": "尤诺"
+          },
+          {
+            "value": "galbrena",
+            "label": "嘉贝莉娜"
+          },
+          {
+            "value": "qiuyuan",
+            "label": "仇远"
+          },
+          {
+            "value": "chisa",
+            "label": "千咲"
+          },
+          {
+            "value": "denia",
+            "label": "德妮娅"
+          },
+          {
+            "value": "buling",
+            "label": "卜灵"
+          },
+          {
+            "value": "lynae",
+            "label": "琳奈"
+          },
+          {
+            "value": "mornye",
+            "label": "莫宁"
+          },
+          {
+            "value": "aemeath",
+            "label": "艾米丝"
+          },
+          {
+            "value": "sigrika",
+            "label": "西格莉卡"
+          },
+          {
+            "value": "luuk",
+            "label": "卢赫西"
+          },
+          {
+            "value": "hiyuki",
+            "label": "绯雪"
+          },
+          {
+            "value": "lucilla",
+            "label": "露西拉"
+          },
+          {
+            "value": "lucy",
+            "label": "露西"
+          },
+          {
+            "value": "lumi",
+            "label": "灯灯"
+          },
+          {
+            "value": "rebecca",
+            "label": "瑞贝卡"
+          },
+          {
+            "value": "qingxiao",
+            "label": "青宵"
+          },
+          {
+            "value": "jingran",
+            "label": "景然"
+          },
+          {
+            "value": "hsin",
+            "label": "心"
+          },
+          {
+            "value": "suoming",
+            "label": "锁明"
+          },
+          {
+            "value": "lily",
+            "label": "莉莉"
+          }
+        ]
+      },
+      {
+        "key": "team2Mode",
+        "label": "战斗模式",
+        "type": "select",
+        "default": "smart",
+        "group": "配队 2（副队）",
+        "help": "smart 按编队角色策略轮换；custom 按「自定义战斗脚本」标签页中对应队伍的战斗轴执行。",
+        "options": [
+          {
+            "value": "smart",
+            "label": "智能角色轮换 (smart)"
+          },
+          {
+            "value": "custom",
+            "label": "自定义战斗轴 (custom)"
+          }
+        ]
+      },
+      {
+        "key": "team2AutoLock",
+        "label": "入场中键锁敌",
+        "type": "boolean",
+        "default": true,
+        "group": "配队 2（副队）",
+        "help": "该配队进入战斗时是否自动发送鼠标中键锁敌。"
+      },
+      {
+        "key": "team3Name",
+        "label": "配队 3 名称",
+        "type": "string",
+        "default": "海墟下半队",
+        "group": "配队 3（海墟下半队）",
+        "help": "用于区分多套配队的显示名称。"
+      },
+      {
+        "key": "team3Slot1",
+        "label": "1 号位角色",
+        "type": "select",
+        "default": "generic",
+        "group": "配队 3（海墟下半队）",
+        "help": "智能轮换模式下 1 号位角色策略。",
+        "options": [
+          {
+            "value": "generic",
+            "label": "通用角色"
+          },
+          {
+            "value": "aalto",
+            "label": "秋水"
+          },
+          {
+            "value": "yangyang",
+            "label": "秧秧"
+          },
+          {
+            "value": "yangyang_sp",
+            "label": "秧秧·玄翎"
+          },
+          {
+            "value": "yinlin",
+            "label": "吟霖"
+          },
+          {
+            "value": "verina",
+            "label": "维里奈"
+          },
+          {
+            "value": "shorekeeper",
+            "label": "守岸人"
+          },
+          {
+            "value": "suisui",
+            "label": "穗穗"
+          },
+          {
+            "value": "taoqi",
+            "label": "桃祈"
+          },
+          {
+            "value": "rover",
+            "label": "漂泊者"
+          },
+          {
+            "value": "encore",
+            "label": "安可"
+          },
+          {
+            "value": "jianxin",
+            "label": "鉴心"
+          },
+          {
+            "value": "sanhua",
+            "label": "散华"
+          },
+          {
+            "value": "jinhsi",
+            "label": "今汐"
+          },
+          {
+            "value": "yuanwu",
+            "label": "渊武"
+          },
+          {
+            "value": "changli",
+            "label": "长离"
+          },
+          {
+            "value": "chixia",
+            "label": "炽霞"
+          },
+          {
+            "value": "danjin",
+            "label": "丹瑾"
+          },
+          {
+            "value": "baizhi",
+            "label": "白芷"
+          },
+          {
+            "value": "calcharo",
+            "label": "卡卡罗"
+          },
+          {
+            "value": "jiyan",
+            "label": "忌炎"
+          },
+          {
+            "value": "lingyang",
+            "label": "凌阳"
+          },
+          {
+            "value": "mortefi",
+            "label": "莫特斐"
+          },
+          {
+            "value": "zhezhi",
+            "label": "折枝"
+          },
+          {
+            "value": "xiangliyao",
+            "label": "相里要"
+          },
+          {
+            "value": "camellya",
+            "label": "椿"
+          },
+          {
+            "value": "youhu",
+            "label": "釉瑚"
+          },
+          {
+            "value": "carlotta",
+            "label": "珂莱塔"
+          },
+          {
+            "value": "roccia",
+            "label": "洛可可"
+          },
+          {
+            "value": "phoebe",
+            "label": "菲比"
+          },
+          {
+            "value": "brant",
+            "label": "布兰特"
+          },
+          {
+            "value": "cantarella",
+            "label": "坎特蕾拉"
+          },
+          {
+            "value": "zani",
+            "label": "赞妮"
+          },
+          {
+            "value": "ciaccona",
+            "label": "夏空"
+          },
+          {
+            "value": "cartethyia",
+            "label": "卡提希娅"
+          },
+          {
+            "value": "lupa",
+            "label": "露帕"
+          },
+          {
+            "value": "phrolova",
+            "label": "弗洛洛"
+          },
+          {
+            "value": "augusta",
+            "label": "奥古斯塔"
+          },
+          {
+            "value": "iuno",
+            "label": "尤诺"
+          },
+          {
+            "value": "galbrena",
+            "label": "嘉贝莉娜"
+          },
+          {
+            "value": "qiuyuan",
+            "label": "仇远"
+          },
+          {
+            "value": "chisa",
+            "label": "千咲"
+          },
+          {
+            "value": "denia",
+            "label": "德妮娅"
+          },
+          {
+            "value": "buling",
+            "label": "卜灵"
+          },
+          {
+            "value": "lynae",
+            "label": "琳奈"
+          },
+          {
+            "value": "mornye",
+            "label": "莫宁"
+          },
+          {
+            "value": "aemeath",
+            "label": "艾米丝"
+          },
+          {
+            "value": "sigrika",
+            "label": "西格莉卡"
+          },
+          {
+            "value": "luuk",
+            "label": "卢赫西"
+          },
+          {
+            "value": "hiyuki",
+            "label": "绯雪"
+          },
+          {
+            "value": "lucilla",
+            "label": "露西拉"
+          },
+          {
+            "value": "lucy",
+            "label": "露西"
+          },
+          {
+            "value": "lumi",
+            "label": "灯灯"
+          },
+          {
+            "value": "rebecca",
+            "label": "瑞贝卡"
+          },
+          {
+            "value": "qingxiao",
+            "label": "青宵"
+          },
+          {
+            "value": "jingran",
+            "label": "景然"
+          },
+          {
+            "value": "hsin",
+            "label": "心"
+          },
+          {
+            "value": "suoming",
+            "label": "锁明"
+          },
+          {
+            "value": "lily",
+            "label": "莉莉"
+          }
+        ]
+      },
+      {
+        "key": "team3Slot2",
+        "label": "2 号位角色",
+        "type": "select",
+        "default": "generic",
+        "group": "配队 3（海墟下半队）",
+        "help": "智能轮换模式下 2 号位角色策略。",
+        "options": [
+          {
+            "value": "generic",
+            "label": "通用角色"
+          },
+          {
+            "value": "aalto",
+            "label": "秋水"
+          },
+          {
+            "value": "yangyang",
+            "label": "秧秧"
+          },
+          {
+            "value": "yangyang_sp",
+            "label": "秧秧·玄翎"
+          },
+          {
+            "value": "yinlin",
+            "label": "吟霖"
+          },
+          {
+            "value": "verina",
+            "label": "维里奈"
+          },
+          {
+            "value": "shorekeeper",
+            "label": "守岸人"
+          },
+          {
+            "value": "suisui",
+            "label": "穗穗"
+          },
+          {
+            "value": "taoqi",
+            "label": "桃祈"
+          },
+          {
+            "value": "rover",
+            "label": "漂泊者"
+          },
+          {
+            "value": "encore",
+            "label": "安可"
+          },
+          {
+            "value": "jianxin",
+            "label": "鉴心"
+          },
+          {
+            "value": "sanhua",
+            "label": "散华"
+          },
+          {
+            "value": "jinhsi",
+            "label": "今汐"
+          },
+          {
+            "value": "yuanwu",
+            "label": "渊武"
+          },
+          {
+            "value": "changli",
+            "label": "长离"
+          },
+          {
+            "value": "chixia",
+            "label": "炽霞"
+          },
+          {
+            "value": "danjin",
+            "label": "丹瑾"
+          },
+          {
+            "value": "baizhi",
+            "label": "白芷"
+          },
+          {
+            "value": "calcharo",
+            "label": "卡卡罗"
+          },
+          {
+            "value": "jiyan",
+            "label": "忌炎"
+          },
+          {
+            "value": "lingyang",
+            "label": "凌阳"
+          },
+          {
+            "value": "mortefi",
+            "label": "莫特斐"
+          },
+          {
+            "value": "zhezhi",
+            "label": "折枝"
+          },
+          {
+            "value": "xiangliyao",
+            "label": "相里要"
+          },
+          {
+            "value": "camellya",
+            "label": "椿"
+          },
+          {
+            "value": "youhu",
+            "label": "釉瑚"
+          },
+          {
+            "value": "carlotta",
+            "label": "珂莱塔"
+          },
+          {
+            "value": "roccia",
+            "label": "洛可可"
+          },
+          {
+            "value": "phoebe",
+            "label": "菲比"
+          },
+          {
+            "value": "brant",
+            "label": "布兰特"
+          },
+          {
+            "value": "cantarella",
+            "label": "坎特蕾拉"
+          },
+          {
+            "value": "zani",
+            "label": "赞妮"
+          },
+          {
+            "value": "ciaccona",
+            "label": "夏空"
+          },
+          {
+            "value": "cartethyia",
+            "label": "卡提希娅"
+          },
+          {
+            "value": "lupa",
+            "label": "露帕"
+          },
+          {
+            "value": "phrolova",
+            "label": "弗洛洛"
+          },
+          {
+            "value": "augusta",
+            "label": "奥古斯塔"
+          },
+          {
+            "value": "iuno",
+            "label": "尤诺"
+          },
+          {
+            "value": "galbrena",
+            "label": "嘉贝莉娜"
+          },
+          {
+            "value": "qiuyuan",
+            "label": "仇远"
+          },
+          {
+            "value": "chisa",
+            "label": "千咲"
+          },
+          {
+            "value": "denia",
+            "label": "德妮娅"
+          },
+          {
+            "value": "buling",
+            "label": "卜灵"
+          },
+          {
+            "value": "lynae",
+            "label": "琳奈"
+          },
+          {
+            "value": "mornye",
+            "label": "莫宁"
+          },
+          {
+            "value": "aemeath",
+            "label": "艾米丝"
+          },
+          {
+            "value": "sigrika",
+            "label": "西格莉卡"
+          },
+          {
+            "value": "luuk",
+            "label": "卢赫西"
+          },
+          {
+            "value": "hiyuki",
+            "label": "绯雪"
+          },
+          {
+            "value": "lucilla",
+            "label": "露西拉"
+          },
+          {
+            "value": "lucy",
+            "label": "露西"
+          },
+          {
+            "value": "lumi",
+            "label": "灯灯"
+          },
+          {
+            "value": "rebecca",
+            "label": "瑞贝卡"
+          },
+          {
+            "value": "qingxiao",
+            "label": "青宵"
+          },
+          {
+            "value": "jingran",
+            "label": "景然"
+          },
+          {
+            "value": "hsin",
+            "label": "心"
+          },
+          {
+            "value": "suoming",
+            "label": "锁明"
+          },
+          {
+            "value": "lily",
+            "label": "莉莉"
+          }
+        ]
+      },
+      {
+        "key": "team3Slot3",
+        "label": "3 号位角色",
+        "type": "select",
+        "default": "verina",
+        "group": "配队 3（海墟下半队）",
+        "help": "智能轮换模式下 3 号位角色策略。",
+        "options": [
+          {
+            "value": "generic",
+            "label": "通用角色"
+          },
+          {
+            "value": "aalto",
+            "label": "秋水"
+          },
+          {
+            "value": "yangyang",
+            "label": "秧秧"
+          },
+          {
+            "value": "yangyang_sp",
+            "label": "秧秧·玄翎"
+          },
+          {
+            "value": "yinlin",
+            "label": "吟霖"
+          },
+          {
+            "value": "verina",
+            "label": "维里奈"
+          },
+          {
+            "value": "shorekeeper",
+            "label": "守岸人"
+          },
+          {
+            "value": "suisui",
+            "label": "穗穗"
+          },
+          {
+            "value": "taoqi",
+            "label": "桃祈"
+          },
+          {
+            "value": "rover",
+            "label": "漂泊者"
+          },
+          {
+            "value": "encore",
+            "label": "安可"
+          },
+          {
+            "value": "jianxin",
+            "label": "鉴心"
+          },
+          {
+            "value": "sanhua",
+            "label": "散华"
+          },
+          {
+            "value": "jinhsi",
+            "label": "今汐"
+          },
+          {
+            "value": "yuanwu",
+            "label": "渊武"
+          },
+          {
+            "value": "changli",
+            "label": "长离"
+          },
+          {
+            "value": "chixia",
+            "label": "炽霞"
+          },
+          {
+            "value": "danjin",
+            "label": "丹瑾"
+          },
+          {
+            "value": "baizhi",
+            "label": "白芷"
+          },
+          {
+            "value": "calcharo",
+            "label": "卡卡罗"
+          },
+          {
+            "value": "jiyan",
+            "label": "忌炎"
+          },
+          {
+            "value": "lingyang",
+            "label": "凌阳"
+          },
+          {
+            "value": "mortefi",
+            "label": "莫特斐"
+          },
+          {
+            "value": "zhezhi",
+            "label": "折枝"
+          },
+          {
+            "value": "xiangliyao",
+            "label": "相里要"
+          },
+          {
+            "value": "camellya",
+            "label": "椿"
+          },
+          {
+            "value": "youhu",
+            "label": "釉瑚"
+          },
+          {
+            "value": "carlotta",
+            "label": "珂莱塔"
+          },
+          {
+            "value": "roccia",
+            "label": "洛可可"
+          },
+          {
+            "value": "phoebe",
+            "label": "菲比"
+          },
+          {
+            "value": "brant",
+            "label": "布兰特"
+          },
+          {
+            "value": "cantarella",
+            "label": "坎特蕾拉"
+          },
+          {
+            "value": "zani",
+            "label": "赞妮"
+          },
+          {
+            "value": "ciaccona",
+            "label": "夏空"
+          },
+          {
+            "value": "cartethyia",
+            "label": "卡提希娅"
+          },
+          {
+            "value": "lupa",
+            "label": "露帕"
+          },
+          {
+            "value": "phrolova",
+            "label": "弗洛洛"
+          },
+          {
+            "value": "augusta",
+            "label": "奥古斯塔"
+          },
+          {
+            "value": "iuno",
+            "label": "尤诺"
+          },
+          {
+            "value": "galbrena",
+            "label": "嘉贝莉娜"
+          },
+          {
+            "value": "qiuyuan",
+            "label": "仇远"
+          },
+          {
+            "value": "chisa",
+            "label": "千咲"
+          },
+          {
+            "value": "denia",
+            "label": "德妮娅"
+          },
+          {
+            "value": "buling",
+            "label": "卜灵"
+          },
+          {
+            "value": "lynae",
+            "label": "琳奈"
+          },
+          {
+            "value": "mornye",
+            "label": "莫宁"
+          },
+          {
+            "value": "aemeath",
+            "label": "艾米丝"
+          },
+          {
+            "value": "sigrika",
+            "label": "西格莉卡"
+          },
+          {
+            "value": "luuk",
+            "label": "卢赫西"
+          },
+          {
+            "value": "hiyuki",
+            "label": "绯雪"
+          },
+          {
+            "value": "lucilla",
+            "label": "露西拉"
+          },
+          {
+            "value": "lucy",
+            "label": "露西"
+          },
+          {
+            "value": "lumi",
+            "label": "灯灯"
+          },
+          {
+            "value": "rebecca",
+            "label": "瑞贝卡"
+          },
+          {
+            "value": "qingxiao",
+            "label": "青宵"
+          },
+          {
+            "value": "jingran",
+            "label": "景然"
+          },
+          {
+            "value": "hsin",
+            "label": "心"
+          },
+          {
+            "value": "suoming",
+            "label": "锁明"
+          },
+          {
+            "value": "lily",
+            "label": "莉莉"
+          }
+        ]
+      },
+      {
+        "key": "team3Mode",
+        "label": "战斗模式",
+        "type": "select",
+        "default": "smart",
+        "group": "配队 3（海墟下半队）",
+        "help": "smart 按编队角色策略轮换；custom 按「自定义战斗脚本」标签页中对应队伍的战斗轴执行。",
+        "options": [
+          {
+            "value": "smart",
+            "label": "智能角色轮换 (smart)"
+          },
+          {
+            "value": "custom",
+            "label": "自定义战斗轴 (custom)"
+          }
+        ]
+      },
+      {
+        "key": "team3AutoLock",
+        "label": "入场中键锁敌",
+        "type": "boolean",
+        "default": true,
+        "group": "配队 3（海墟下半队）",
+        "help": "该配队进入战斗时是否自动发送鼠标中键锁敌。"
+      },
+      {
+        "key": "team1Axis",
+        "label": "1 队自定义战斗轴",
+        "type": "string",
+        "default": "3:E,Q,R; 2:E,R,H700,Q; 1:R,E,A4,H700,Q",
+        "multiline": true,
+        "group": "分队自定义战斗轴",
+        "placeholder": "示例：3:E,Q,R; 2:E,R,H700,Q; 1:R,E,A4,Q",
+        "help": "配队 1 切换为 custom 模式时使用；支持 E / EH<ms> / R / Q / A[n] / H[ms] / D / J / W<ms>。"
+      },
+      {
+        "key": "team2Axis",
+        "label": "2 队自定义战斗轴",
+        "type": "string",
+        "default": "",
+        "multiline": true,
+        "group": "分队自定义战斗轴",
+        "placeholder": "留空则自动回退智能轮换；示例：3:E,Q,R; 2:E,R,Q; 1:R,E,A4",
+        "help": "配队 2 切换为 custom 模式时使用；解析失败或留空自动回退智能轮换。"
+      },
+      {
+        "key": "team3Axis",
+        "label": "3 队自定义战斗轴",
+        "type": "string",
+        "default": "",
+        "multiline": true,
+        "group": "分队自定义战斗轴",
+        "placeholder": "留空则自动回退智能轮换；适用于海墟下半队等场景",
+        "help": "配队 3 切换为 custom 模式时使用；解析失败或留空自动回退智能轮换。"
+      },
+      {
+        "key": "charScriptOverrides",
+        "label": "按角色定制战斗脚本",
+        "type": "string",
+        "default": "",
+        "multiline": true,
+        "group": "角色专属脚本覆盖",
+        "placeholder": "每行一条，例如：\nencore=R,E,A4,H700\nsanhua=E,R,H650,Q",
+        "help": "智能轮换模式下优先采用此处为对应角色编写的动作序列（支持英文 ID 或中文名，指令同战斗轴）。"
+      },
+      {
+        "key": "residentAutoCombat",
+        "label": "默认开启交战自动单拍",
+        "type": "boolean",
+        "default": true,
+        "group": "常驻辅助默认行为",
+        "help": "常驻辅助检测到交战提示时默认执行短时自动战斗单拍。"
+      },
+      {
+        "key": "residentAutoPickup",
+        "label": "默认开启安全拾取/吸收",
+        "type": "boolean",
+        "default": true,
+        "group": "常驻辅助默认行为",
+        "help": "仅命中安全拾取/采集/吸收/宝箱词且无黑名单词时按交互键。"
+      },
+      {
+        "key": "residentPickupBlacklist",
+        "label": "默认拾取交互黑名单",
+        "type": "string",
+        "default": "退出,离开,坐下,烹饪,合成,商店,购买,兑换,消耗,提交,挑战,进入",
+        "group": "常驻辅助默认行为",
+        "help": "逗号分隔；交互区命中任一黑名单词时拒绝按键。"
+      },
+      {
+        "key": "residentAutoSkipDialog",
+        "label": "默认开启自动跳过剧情",
+        "type": "boolean",
+        "default": true,
+        "group": "常驻辅助默认行为",
+        "help": "检测到跳过按钮或跳过确认弹窗时自动点击。"
+      },
+      {
+        "key": "residentAutoMonthlyCard",
+        "label": "默认开启自动关闭月卡弹窗",
+        "type": "boolean",
+        "default": true,
+        "group": "常驻辅助默认行为",
+        "help": "检测到月相观测卡弹窗时自动点击空白关闭。"
+      },
+      {
+        "key": "residentAutoConfirmTravel",
+        "label": "默认开启自动确认快速旅行",
+        "type": "boolean",
+        "default": false,
+        "group": "常驻辅助默认行为",
+        "help": "默认关闭；开启后在地图界面自动点击快速旅行/传送。"
+      },
+      {
+        "key": "charIunoC6",
+        "label": "尤诺 6 链模式 (Iuno C6)",
+        "type": "boolean",
+        "default": false,
+        "group": "角色专属配置",
+        "help": "开启后尤诺按主 C 定位与 6 链连段逻辑出招。"
+      },
+      {
+        "key": "charRocciaC6",
+        "label": "洛可可 6 链模式 (Roccia C6)",
+        "type": "boolean",
+        "default": false,
+        "group": "角色专属配置",
+        "help": "开启后洛可可按主 C 定位切人与输出。"
+      },
+      {
+        "key": "charChisaDps",
+        "label": "千咲主 C 模式 (Chisa DPS)",
+        "type": "boolean",
+        "default": false,
+        "group": "角色专属配置",
+        "help": "开启后千咲按主 C 定位与主 C 轴输出，关闭按治疗辅助轴。"
+      },
+      {
+        "key": "charSuomingDps",
+        "label": "锁明主 C 模式 (Suoming DPS)",
+        "type": "boolean",
+        "default": false,
+        "group": "角色专属配置",
+        "help": "开启后锁明按主 C 定位参与轮换，关闭按副 C 辅助轴。"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "claim-daily",
+      "name": "领取日常活跃度奖励",
+      "category": "日常与福利",
+      "description": "打开索拉指南进入活跃度页，仅领取已达成的日常任务与活跃度里程碑奖励。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "大世界或索拉指南",
+      "effects": "打开索拉指南进入活跃度页，仅领取已达成的日常与里程碑奖励，不消耗波片、不领邮件",
+      "limits": "结果不明时停止且不重试；需简体中文 16:9 窗口",
+      "paramsSchema": [
+        {
+          "key": "claimTasks",
+          "label": "领取已完成任务活跃度",
+          "type": "boolean",
+          "default": true,
+          "help": "领取活跃度列表中已达成的单个任务或全部任务奖励。"
+        },
+        {
+          "key": "claimMilestones",
+          "label": "领取活跃度里程碑奖励",
+          "type": "boolean",
+          "default": true,
+          "help": "领取底部 20/40/60/80/100 档位活跃度里程碑奖励。"
+        },
+        {
+          "key": "returnToWorld",
+          "label": "领奖完成后返回大世界",
+          "type": "boolean",
+          "default": true,
+          "help": "领取并核对回执完成后自动按返回键退回大世界。"
+        }
+      ],
+      "defaults": {
+        "claimTasks": true,
+        "claimMilestones": true,
+        "returnToWorld": true
+      }
+    },
+    {
+      "id": "claim-mail",
+      "name": "领取邮件附件",
+      "category": "日常与福利",
+      "description": "打开终端菜单进入邮件界面，领取可领附件并核对回执后返回大世界。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "大世界 / 终端菜单 / 邮件页",
+      "effects": "进入邮件页点击一键/全部领取并核对奖励弹窗或状态变化回执",
+      "limits": "结果不明时停止不重放；遇到消费/商城提示立即中断",
+      "paramsSchema": [
+        {
+          "key": "claimAll",
+          "label": "使用全部领取按钮",
+          "type": "boolean",
+          "default": true,
+          "help": "优先点击「全部领取/一键领取」，关闭时仅尝试单封领取。"
+        },
+        {
+          "key": "returnToWorld",
+          "label": "完成后返回大世界",
+          "type": "boolean",
+          "default": true,
+          "help": "领取或跳过完成后自动退出菜单回到大世界。"
+        }
+      ],
+      "defaults": {
+        "claimAll": true,
+        "returnToWorld": true
+      }
+    },
+    {
+      "id": "claim-radio",
+      "name": "领取先约电台免费奖励",
+      "category": "日常与福利",
+      "description": "打开先约电台依次领取电台任务与基础免费奖励，严禁点击解锁或购买按钮。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "大世界 / 先约电台",
+      "effects": "按电台快捷键或 Alt+点击进入先约电台，领取任务与基础免费奖励并核对回执",
+      "limits": "严禁点击任何解锁、购买、升级或寰宇频道按钮；无可领项自动跳过",
+      "paramsSchema": [
+        {
+          "key": "returnToWorld",
+          "label": "完成后返回大世界",
+          "type": "boolean",
+          "default": true,
+          "help": "领取或跳过完成后自动退出界面回到大世界。"
+        }
+      ],
+      "defaults": {
+        "returnToWorld": true
+      }
+    },
+    {
+      "id": "cultivation",
+      "name": "培养目标自动刷取",
+      "category": "培养与体力",
+      "description": "按索拉指南「培养目标」自动刷取角色突破、武器技能、周本或声骸套装；支持目标用尽后按溢出策略自动转刷无音区/凝素领域/模拟领域。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "大世界 / 索拉指南 / 培养目标",
+      "effects": "自动识别并刷取培养缺口（自动跳过周本 0/3），目标完成或用尽后按设定转刷剩余波片",
+      "limits": "周本剩余次数为 0 自动跳过；遇补充结晶/消耗星声立即停止",
+      "paramsSchema": [
+        {
+          "key": "targetCharacter",
+          "label": "指定培养角色（可选）",
+          "type": "string",
+          "default": "",
+          "placeholder": "留空表示跟随游戏当前培养目标",
+          "help": "填写角色名时尝试切换至该角色培养目标，留空直接跟随当前页面目标。"
+        },
+        {
+          "key": "farmAscension",
+          "label": "刷取角色突破材料（讨伐强敌）",
+          "type": "boolean",
+          "default": true,
+          "help": "开启后允许刷取角色突破类材料缺口。"
+        },
+        {
+          "key": "farmSkill",
+          "label": "刷取武器与技能素材（凝素领域）",
+          "type": "boolean",
+          "default": true,
+          "help": "开启后允许刷取武器与技能素材类缺口。"
+        },
+        {
+          "key": "farmWeeklyBoss",
+          "label": "刷取周本战歌重奏（余次 0 自动跳过）",
+          "type": "boolean",
+          "default": true,
+          "help": "开启后允许刷取周本材料，检测到剩余次数 0/3 时自动跳过。"
+        },
+        {
+          "key": "farmEchoSet",
+          "label": "刷取声骸套装（无音区 / 残象聚落）",
+          "type": "boolean",
+          "default": false,
+          "help": "默认关闭；开启后将声骸套装条目纳入培养刷取。"
+        },
+        {
+          "key": "claimFreeNestsFirst",
+          "label": "优先清理免费梦魇/残象聚落",
+          "type": "boolean",
+          "default": true,
+          "help": "当培养列表中包含免费梦魇/残象聚落时优先清理。"
+        },
+        {
+          "key": "overflowMode",
+          "label": "剩余波片溢出转刷策略",
+          "type": "select",
+          "default": "none",
+          "help": "培养目标全部完成或仅剩周本 0/3 后，剩余波片的自动去向。",
+          "options": [
+            {
+              "value": "none",
+              "label": "不转刷直接停止 (none)"
+            },
+            {
+              "value": "tacet",
+              "label": "转刷无音区 (tacet)"
+            },
+            {
+              "value": "forgery",
+              "label": "转刷凝素领域 (forgery)"
+            },
+            {
+              "value": "simulation",
+              "label": "转刷模拟领域 (simulation)"
+            }
+          ]
+        },
+        {
+          "key": "overflowTarget",
+          "label": "转刷目标名称（可选）",
+          "type": "string",
+          "default": "",
+          "placeholder": "套装 / 材料 / 贝币，留空选列表首项",
+          "help": "配合溢出转刷策略使用，留空自动选首项（模拟领域默认贝币）。"
+        },
+        {
+          "key": "maxRuns",
+          "label": "最大总轮次",
+          "type": "integer",
+          "default": 3,
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "help": "本次培养及溢出转刷合计最多执行的轮数。"
+        },
+        {
+          "key": "staminaLimit",
+          "label": "波片消耗上限",
+          "type": "integer",
+          "default": 120,
+          "min": 0,
+          "max": 2400,
+          "step": 20,
+          "help": "0 表示不限制。"
+        },
+        {
+          "key": "reserveStamina",
+          "label": "保留波片数",
+          "type": "integer",
+          "default": 0,
+          "min": 0,
+          "max": 240,
+          "step": 10,
+          "help": "剩余波片低于该值时停止刷取。"
+        },
+        {
+          "key": "doubleClaim",
+          "label": "使用双倍领取",
+          "type": "boolean",
+          "default": false,
+          "help": "刷取副本时优先使用双倍领取。"
+        },
+        {
+          "key": "previewOnly",
+          "label": "仅只读预览缺口",
+          "type": "boolean",
+          "default": false,
+          "help": "默认关闭；勾选后仅识别并汇报材料缺口，不进入副本也不消耗波片。"
+        },
+        {
+          "key": "teamPreset",
+          "label": "出战配队",
+          "type": "select",
+          "default": "team1",
+          "help": "选用插件设置「配队管理」中的指定配队与战斗模式。",
+          "options": [
+            {
+              "value": "team1",
+              "label": "配队 1（主力队）"
+            },
+            {
+              "value": "team2",
+              "label": "配队 2（副队）"
+            },
+            {
+              "value": "team3",
+              "label": "配队 3（海墟下半队）"
+            }
+          ]
+        }
+      ],
+      "defaults": {
+        "targetCharacter": "",
+        "farmAscension": true,
+        "farmSkill": true,
+        "farmWeeklyBoss": true,
+        "farmEchoSet": false,
+        "claimFreeNestsFirst": true,
+        "overflowMode": "none",
+        "overflowTarget": "",
+        "maxRuns": 3,
+        "staminaLimit": 120,
+        "reserveStamina": 0,
+        "doubleClaim": false,
+        "previewOnly": false,
+        "teamPreset": "team1"
+      }
+    },
+    {
+      "id": "farm-simulation",
+      "name": "刷取模拟领域",
+      "category": "培养与体力",
+      "description": "通过索拉指南进入模拟领域刷取贝币、共鸣者经验或武器经验，支持波片上限与保留量控制。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "大世界 / 索拉指南 / 模拟领域",
+      "effects": "传送进本自动战斗并领取奖励，严格核对奖励弹窗或波片扣减回执",
+      "limits": "单次消耗 40 波片（双倍 80）；遇补充结晶/消耗星声立即停止",
+      "paramsSchema": [
+        {
+          "key": "target",
+          "label": "刷取目标",
+          "type": "select",
+          "default": "贝币",
+          "help": "选择模拟领域内的产出目标。",
+          "options": [
+            {
+              "value": "贝币",
+              "label": "贝币"
+            },
+            {
+              "value": "共鸣者经验",
+              "label": "共鸣者经验"
+            },
+            {
+              "value": "武器经验",
+              "label": "武器经验"
+            }
+          ]
+        },
+        {
+          "key": "maxRuns",
+          "label": "最大刷取轮次",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "help": "本次最多刷取的副本轮数。"
+        },
+        {
+          "key": "staminaLimit",
+          "label": "波片消耗上限",
+          "type": "integer",
+          "default": 40,
+          "min": 0,
+          "max": 2400,
+          "step": 20,
+          "help": "0 表示不限制，仅受轮次和当前波片制约。"
+        },
+        {
+          "key": "reserveStamina",
+          "label": "保留波片数",
+          "type": "integer",
+          "default": 0,
+          "min": 0,
+          "max": 240,
+          "step": 10,
+          "help": "剩余波片低于该值时停止继续刷取。"
+        },
+        {
+          "key": "doubleClaim",
+          "label": "使用双倍领取",
+          "type": "boolean",
+          "default": false,
+          "help": "勾选时优先点击双倍领取（消耗双倍波片）。"
+        },
+        {
+          "key": "returnToWorld",
+          "label": "完成后返回大世界",
+          "type": "boolean",
+          "default": true,
+          "help": "刷取结束后点击退出副本并返回大世界。"
+        },
+        {
+          "key": "teamPreset",
+          "label": "出战配队",
+          "type": "select",
+          "default": "team1",
+          "help": "选用插件设置「配队管理」中的指定配队与战斗模式。",
+          "options": [
+            {
+              "value": "team1",
+              "label": "配队 1（主力队）"
+            },
+            {
+              "value": "team2",
+              "label": "配队 2（副队）"
+            },
+            {
+              "value": "team3",
+              "label": "配队 3（海墟下半队）"
+            }
+          ]
+        }
+      ],
+      "defaults": {
+        "target": "贝币",
+        "maxRuns": 1,
+        "staminaLimit": 40,
+        "reserveStamina": 0,
+        "doubleClaim": false,
+        "returnToWorld": true,
+        "teamPreset": "team1"
+      }
+    },
+    {
+      "id": "farm-forgery",
+      "name": "刷取凝素领域",
+      "category": "培养与体力",
+      "description": "通过索拉指南进入凝素领域，按材料或副本名称查找并自动战斗领奖。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "大世界 / 索拉指南 / 凝素领域",
+      "effects": "翻页定位凝素领域目标并自动刷取，核对领奖回执后退出",
+      "limits": "单次消耗 40 波片（双倍 80）；目标留空时选择列表首项",
+      "paramsSchema": [
+        {
+          "key": "targetName",
+          "label": "目标名称",
+          "type": "string",
+          "default": "",
+          "placeholder": "留空选首项，如：海蚀废墟 / 声律核",
+          "help": "按 OCR 关键词匹配凝素领域列表中的目标行。"
+        },
+        {
+          "key": "maxRuns",
+          "label": "最大刷取轮次",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "help": "本次最多刷取的副本轮数。"
+        },
+        {
+          "key": "staminaLimit",
+          "label": "波片消耗上限",
+          "type": "integer",
+          "default": 40,
+          "min": 0,
+          "max": 2400,
+          "step": 20,
+          "help": "0 表示不限制。"
+        },
+        {
+          "key": "reserveStamina",
+          "label": "保留波片数",
+          "type": "integer",
+          "default": 0,
+          "min": 0,
+          "max": 240,
+          "step": 10,
+          "help": "剩余波片低于该值时停止刷取。"
+        },
+        {
+          "key": "doubleClaim",
+          "label": "使用双倍领取",
+          "type": "boolean",
+          "default": false,
+          "help": "勾选时优先点击双倍领取。"
+        },
+        {
+          "key": "returnToWorld",
+          "label": "完成后返回大世界",
+          "type": "boolean",
+          "default": true,
+          "help": "刷取结束后退出副本并返回大世界。"
+        },
+        {
+          "key": "teamPreset",
+          "label": "出战配队",
+          "type": "select",
+          "default": "team1",
+          "help": "选用插件设置「配队管理」中的指定配队与战斗模式。",
+          "options": [
+            {
+              "value": "team1",
+              "label": "配队 1（主力队）"
+            },
+            {
+              "value": "team2",
+              "label": "配队 2（副队）"
+            },
+            {
+              "value": "team3",
+              "label": "配队 3（海墟下半队）"
+            }
+          ]
+        }
+      ],
+      "defaults": {
+        "targetName": "",
+        "maxRuns": 1,
+        "staminaLimit": 40,
+        "reserveStamina": 0,
+        "doubleClaim": false,
+        "returnToWorld": true,
+        "teamPreset": "team1"
+      }
+    },
+    {
+      "id": "farm-tacet",
+      "name": "刷取无音清剿（无音区）",
+      "category": "培养与体力",
+      "description": "通过索拉指南进入无音清剿，按套装或区域名定位无音区自动战斗并领奖。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "大世界 / 索拉指南 / 无音清剿",
+      "effects": "传送到指定无音区自动战斗并领取奖励，核对领奖回执后退出",
+      "limits": "单次消耗 60 波片（双倍 120）；目标留空时选择列表首项",
+      "paramsSchema": [
+        {
+          "key": "targetName",
+          "label": "套装或区域名",
+          "type": "string",
+          "default": "",
+          "placeholder": "留空选首项，如：浮星祛暗 / 暗夜",
+          "help": "按 OCR 关键词匹配无音清剿列表中的目标行。"
+        },
+        {
+          "key": "maxRuns",
+          "label": "最大刷取轮次",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "help": "本次最多刷取的无音区轮数。"
+        },
+        {
+          "key": "staminaLimit",
+          "label": "波片消耗上限",
+          "type": "integer",
+          "default": 60,
+          "min": 0,
+          "max": 2400,
+          "step": 60,
+          "help": "0 表示不限制。"
+        },
+        {
+          "key": "reserveStamina",
+          "label": "保留波片数",
+          "type": "integer",
+          "default": 0,
+          "min": 0,
+          "max": 240,
+          "step": 10,
+          "help": "剩余波片低于该值时停止刷取。"
+        },
+        {
+          "key": "doubleClaim",
+          "label": "使用双倍领取",
+          "type": "boolean",
+          "default": false,
+          "help": "勾选时优先点击双倍领取。"
+        },
+        {
+          "key": "returnToWorld",
+          "label": "完成后返回大世界",
+          "type": "boolean",
+          "default": true,
+          "help": "刷取结束后返回大世界。"
+        },
+        {
+          "key": "teamPreset",
+          "label": "出战配队",
+          "type": "select",
+          "default": "team1",
+          "help": "选用插件设置「配队管理」中的指定配队与战斗模式。",
+          "options": [
+            {
+              "value": "team1",
+              "label": "配队 1（主力队）"
+            },
+            {
+              "value": "team2",
+              "label": "配队 2（副队）"
+            },
+            {
+              "value": "team3",
+              "label": "配队 3（海墟下半队）"
+            }
+          ]
+        }
+      ],
+      "defaults": {
+        "targetName": "",
+        "maxRuns": 1,
+        "staminaLimit": 60,
+        "reserveStamina": 0,
+        "doubleClaim": false,
+        "returnToWorld": true,
+        "teamPreset": "team1"
+      }
+    },
+    {
+      "id": "farm-nightmare",
+      "name": "清理梦魇/残象聚落",
+      "category": "声骸",
+      "description": "扫描索拉指南「残象聚落」未完成目标，自动传送战斗并吸收掉落声骸（不消耗波片）。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "大世界 / 索拉指南 / 残象聚落",
+      "effects": "最多扫描两页残象聚落，逐一传送战斗并按交互键吸收声骸",
+      "limits": "全程零波片消耗；全部已完成时自动跳过",
+      "paramsSchema": [
+        {
+          "key": "targetName",
+          "label": "指定聚落名称（可选）",
+          "type": "string",
+          "default": "",
+          "placeholder": "留空按序清理所有未完成聚落",
+          "help": "指定名称时仅清理匹配聚落一次。"
+        },
+        {
+          "key": "maxRuns",
+          "label": "最大清理数量",
+          "type": "integer",
+          "default": 5,
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "help": "本次最多清理的残象聚落处数。"
+        },
+        {
+          "key": "teamPreset",
+          "label": "出战配队",
+          "type": "select",
+          "default": "team1",
+          "help": "选用插件设置「配队管理」中的指定配队与战斗模式。",
+          "options": [
+            {
+              "value": "team1",
+              "label": "配队 1（主力队）"
+            },
+            {
+              "value": "team2",
+              "label": "配队 2（副队）"
+            },
+            {
+              "value": "team3",
+              "label": "配队 3（海墟下半队）"
+            }
+          ]
+        }
+      ],
+      "defaults": {
+        "targetName": "",
+        "maxRuns": 5,
+        "teamPreset": "team1"
+      }
+    },
+    {
+      "id": "farm-4c",
+      "name": "刷取 4C 首领声骸",
+      "category": "声骸",
+      "description": "从讨伐强敌或战歌重奏定位 4C 首领循环击杀并吸收声骸，严禁消耗波片领取奖励。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "大世界 / 索拉指南 / 讨伐强敌或战歌重奏",
+      "effects": "循环击杀目标首领并按交互键吸收掉落声骸，遇波片领奖弹窗自动取消关闭",
+      "limits": "全程零波片消耗；不领取消耗波片的讨伐奖励",
+      "paramsSchema": [
+        {
+          "key": "category",
+          "label": "首领来源类别",
+          "type": "select",
+          "default": "讨伐强敌",
+          "help": "选择从讨伐强敌还是战歌重奏查找首领。",
+          "options": [
+            {
+              "value": "讨伐强敌",
+              "label": "讨伐强敌"
+            },
+            {
+              "value": "战歌重奏",
+              "label": "战歌重奏"
+            }
+          ]
+        },
+        {
+          "key": "bossName",
+          "label": "首领名称（可选）",
+          "type": "string",
+          "default": "",
+          "placeholder": "留空选列表首项，如：无冠者 / 朔雷之鳞",
+          "help": "按 OCR 关键词匹配目标首领。"
+        },
+        {
+          "key": "maxRuns",
+          "label": "最大击杀轮次",
+          "type": "integer",
+          "default": 5,
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "help": "本次最多击杀的轮数。"
+        },
+        {
+          "key": "teamPreset",
+          "label": "出战配队",
+          "type": "select",
+          "default": "team1",
+          "help": "选用插件设置「配队管理」中的指定配队与战斗模式。",
+          "options": [
+            {
+              "value": "team1",
+              "label": "配队 1（主力队）"
+            },
+            {
+              "value": "team2",
+              "label": "配队 2（副队）"
+            },
+            {
+              "value": "team3",
+              "label": "配队 3（海墟下半队）"
+            }
+          ]
+        }
+      ],
+      "defaults": {
+        "category": "讨伐强敌",
+        "bossName": "",
+        "maxRuns": 5,
+        "teamPreset": "team1"
+      }
+    },
+    {
+      "id": "merge-echo",
+      "name": "声骸弃置融合（1000 弃置 / 100 满批）",
+      "category": "声骸",
+      "description": "1:1 对齐 OK-WW MergeEchoTask：需背包弹出 1000 弃置提示且单批满足 100/100 才提交融合。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "大世界 / 背包 / 声骸数据融合",
+      "effects": "仅在出现 1000 弃置提示弹窗后进入融合页，按 100/100 满批执行已弃置声骸融合。",
+      "limits": "无 1000 弃置弹窗或不满 100/100 时零提交跳过。",
+      "paramsSchema": [
+        {
+          "key": "maxBatches",
+          "label": "最大融合批数",
+          "type": "integer",
+          "default": 5,
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "help": "本次最多安全融合的批次数量。"
+        }
+      ],
+      "defaults": {
+        "maxBatches": 5
+      }
+    },
+    {
+      "id": "weekly-garden",
+      "name": "周常乐园（千道门扉的异想）",
+      "category": "周常",
+      "description": "进入周期挑战检查千道门扉的异想周积分，满分自动跳过；未满分自动推进关卡与隐喻选择。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "大世界 / 索拉指南 / 周期挑战",
+      "effects": "读取周积分并在未满分时推进战斗与隐喻选择；默认不自动领取周奖励",
+      "limits": "积分已满（如 6000/6000）时跳过战斗；仅显式开启开关才领取周常积分奖励",
+      "paramsSchema": [
+        {
+          "key": "claimWeeklyReward",
+          "label": "领取周常积分奖励",
+          "type": "boolean",
+          "default": false,
+          "help": "默认关闭；开启后会在积分达标时领取周常积分奖励并核对回执。"
+        },
+        {
+          "key": "maxStages",
+          "label": "单次最大推进关卡数",
+          "type": "integer",
+          "default": 15,
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "help": "防止异常循环的单次最大关卡推进上限。"
+        },
+        {
+          "key": "returnToWorld",
+          "label": "完成后返回大世界",
+          "type": "boolean",
+          "default": true,
+          "help": "完成或跳过后自动返回大世界。"
+        },
+        {
+          "key": "teamPreset",
+          "label": "出战配队",
+          "type": "select",
+          "default": "team1",
+          "help": "选用插件设置「配队管理」中的指定配队与战斗模式。",
+          "options": [
+            {
+              "value": "team1",
+              "label": "配队 1（主力队）"
+            },
+            {
+              "value": "team2",
+              "label": "配队 2（副队）"
+            },
+            {
+              "value": "team3",
+              "label": "配队 3（海墟下半队）"
+            }
+          ]
+        }
+      ],
+      "defaults": {
+        "claimWeeklyReward": false,
+        "maxStages": 15,
+        "returnToWorld": true,
+        "teamPreset": "team1"
+      }
+    },
+    {
+      "id": "weekly-wastes",
+      "name": "冥歌海墟",
+      "category": "周常",
+      "description": "识别冥歌海墟上下半场并按指定编队名称自动战斗，严禁擅自领取结算奖励或消耗资源。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "周期挑战 / 冥歌海墟",
+      "effects": "依次执行上半场与下半场战斗，仅触发挑战开始，不点击任何领取或消耗按钮",
+      "limits": "不自动领取海墟奖励；挑战失败立即停止",
+      "paramsSchema": [
+        {
+          "key": "upperTeamPreset",
+          "label": "上半场出战配队",
+          "type": "select",
+          "default": "team1",
+          "help": "上半场战斗选用的插件配队预设。",
+          "options": [
+            {
+              "value": "team1",
+              "label": "配队 1（主力队）"
+            },
+            {
+              "value": "team2",
+              "label": "配队 2（副队）"
+            },
+            {
+              "value": "team3",
+              "label": "配队 3（海墟下半队）"
+            }
+          ]
+        },
+        {
+          "key": "lowerTeamPreset",
+          "label": "下半场出战配队",
+          "type": "select",
+          "default": "team3",
+          "help": "下半场战斗选用的插件配队预设。",
+          "options": [
+            {
+              "value": "team1",
+              "label": "配队 1（主力队）"
+            },
+            {
+              "value": "team2",
+              "label": "配队 2（副队）"
+            },
+            {
+              "value": "team3",
+              "label": "配队 3（海墟下半队）"
+            }
+          ]
+        },
+        {
+          "key": "upperTeam",
+          "label": "上半场编队名（可选）",
+          "type": "string",
+          "default": "",
+          "placeholder": "留空沿用当前编队",
+          "help": "在选队界面按文字匹配上半场编队。"
+        },
+        {
+          "key": "lowerTeam",
+          "label": "下半场编队名（可选）",
+          "type": "string",
+          "default": "",
+          "placeholder": "留空沿用当前编队",
+          "help": "在选队界面按文字匹配下半场编队。"
+        },
+        {
+          "key": "maxDurationMs",
+          "label": "单半场最大战斗时长",
+          "type": "integer",
+          "default": 180000,
+          "min": 30000,
+          "max": 600000,
+          "step": 10000,
+          "unit": "ms",
+          "help": "单个半场自动战斗的最长持续时间。"
+        }
+      ],
+      "defaults": {
+        "upperTeamPreset": "team1",
+        "lowerTeamPreset": "team3",
+        "upperTeam": "",
+        "lowerTeam": "",
+        "maxDurationMs": 180000
+      }
+    },
+    {
+      "id": "resident-assist",
+      "name": "常驻辅助守护",
+      "category": "常驻辅助",
+      "description": "后台常驻轮询：支持月卡自动关闭、剧情跳过、安全拾取交互（带黑名单）、自动确认传送与单拍自动战斗。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": true,
+      "page": "大世界 / 剧情 / 战斗中",
+      "effects": "持续按设定频率检测并执行已启用的辅助项，收到取消或定时任务抢占时干净释放退出",
+      "limits": "拾取黑名单与高危消费词均会严格拦截；单拍战斗不超过 2.2 秒以确保即时响应取消",
+      "paramsSchema": [
+        {
+          "key": "autoCombat",
+          "label": "交战自动单拍辅助",
+          "type": "boolean",
+          "default": true,
+          "help": "检测到交战提示时执行短时自动战斗单拍。"
+        },
+        {
+          "key": "autoPickup",
+          "label": "安全拾取/吸收交互",
+          "type": "boolean",
+          "default": true,
+          "help": "仅命中安全拾取/采集/吸收/宝箱词且无黑名单词时按交互键。"
+        },
+        {
+          "key": "pickupWhitelist",
+          "label": "对话气泡白名单",
+          "type": "string",
+          "default": "吸收,Absorb",
+          "help": "命中 dialog_3_dots 时仅白名单内词条按交互键。"
+        },
+        {
+          "key": "pickupBlacklist",
+          "label": "拾取交互黑名单",
+          "type": "string",
+          "default": "退出,离开,坐下,烹饪,合成,商店,购买,兑换,消耗,提交,挑战,进入",
+          "help": "逗号分隔；交互区命中任一黑名单词时拒绝按键。"
+        },
+        {
+          "key": "autoSkipDialog",
+          "label": "自动跳过剧情",
+          "type": "boolean",
+          "default": true,
+          "help": "检测到跳过按钮或跳过确认弹窗时自动点击。"
+        },
+        {
+          "key": "autoMonthlyCard",
+          "label": "自动关闭月卡弹窗",
+          "type": "boolean",
+          "default": true,
+          "help": "检测到月相观测卡弹窗时自动点击空白关闭。"
+        },
+        {
+          "key": "autoConfirmTravel",
+          "label": "自动确认快速旅行",
+          "type": "boolean",
+          "default": false,
+          "help": "默认关闭；开启后在地图界面自动点击快速旅行/传送。"
+        },
+        {
+          "key": "pollIntervalMs",
+          "label": "常驻轮询间隔",
+          "type": "integer",
+          "default": 350,
+          "min": 80,
+          "max": 5000,
+          "step": 50,
+          "unit": "ms",
+          "help": "常驻主循环每次检测画面的间隔时长。"
+        }
+      ],
+      "defaults": {
+        "autoCombat": true,
+        "autoPickup": true,
+        "pickupBlacklist": "退出,离开,坐下,烹饪,合成,商店,购买,兑换,消耗,提交,挑战,进入",
+        "autoSkipDialog": true,
+        "autoMonthlyCard": true,
+        "autoConfirmTravel": false,
+        "pollIntervalMs": 350,
+        "pickupWhitelist": "吸收,Absorb"
+      }
+    },
+    {
+      "id": "enhance-echo",
+      "name": "批量强化声骸",
+      "category": "声骸管理",
+      "description": "1:1 对齐 OK-WW EnhanceEchoTask：支持主组与备选词条组、阶段放入与同步调谐（已修复多组失败原因归因 Bug #6）。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "背包 / 声骸列表（已筛选并按 0 级排序）",
+      "effects": "逐个进入 0 级声骸强化并调谐，合格锁定（可选自动暂停），不合格弃置。",
+      "limits": "需预先在游戏强化设置中开启「阶段放入」和「同步调谐」。",
+      "paramsSchema": [
+        {
+          "key": "mustHaveDoubleCrit",
+          "label": "必须有双爆",
+          "type": "boolean",
+          "default": true,
+          "help": "剩余孔位无法凑齐暴击+爆伤则丢弃。"
+        },
+        {
+          "key": "allValidBeforeCrit",
+          "label": "双爆出现前必须全有效",
+          "type": "boolean",
+          "default": true,
+          "help": "暴击/爆伤出现前不允许出现无效词条。"
+        },
+        {
+          "key": "doubleCritMin",
+          "label": "双爆总分下限",
+          "type": "number",
+          "default": 13.8,
+          "min": 0,
+          "max": 40,
+          "step": 0.1,
+          "help": "暴击 + 爆伤/2 >= 此值。"
+        },
+        {
+          "key": "firstCritMin",
+          "label": "首条双爆下限",
+          "type": "number",
+          "default": 6.9,
+          "min": 0,
+          "max": 20,
+          "step": 0.1,
+          "help": "第一条暴击或爆伤/2 >= 此值。"
+        },
+        {
+          "key": "minValidCount",
+          "label": "有效词条数量下限",
+          "type": "integer",
+          "default": 3,
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "help": "满级至少需达成的有效词条数。"
+        },
+        {
+          "key": "firstMustBeValid",
+          "label": "首条必须为有效词条",
+          "type": "boolean",
+          "default": true,
+          "help": "开启后第一条副词条无效直接丢弃。"
+        },
+        {
+          "key": "pauseAfterSuccess",
+          "label": "合格后暂停任务",
+          "type": "boolean",
+          "default": true,
+          "help": "强化出合格声骸并锁定后发送通知并暂停。"
+        }
+      ],
+      "defaults": {
+        "mustHaveDoubleCrit": true,
+        "allValidBeforeCrit": true,
+        "doubleCritMin": 13.8,
+        "firstCritMin": 6.9,
+        "minValidCount": 3,
+        "firstMustBeValid": true,
+        "pauseAfterSuccess": true
+      }
+    },
+    {
+      "id": "change-echo",
+      "name": "批量修改声骸主属性",
+      "category": "声骸管理",
+      "description": "1:1 对齐 OK-WW ChangeEchoTask：批量数据重构 0 级声骸主属性（已修复未初始化失败计数 Bug #5）。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "背包 / 声骸列表（已筛选待重构 0 级声骸）",
+      "effects": "逐个进入声骸重构界面切换为目标主属性并核对「获得声骸」回执。",
+      "limits": "消耗游戏内数据重构道具，缺回执时立即中止不重放。",
+      "paramsSchema": [
+        {
+          "key": "targetMainStat",
+          "label": "目标主属性",
+          "type": "select",
+          "default": "攻击",
+          "options": [
+            {
+              "value": "攻击",
+              "label": "攻击"
+            },
+            {
+              "value": "暴击伤害",
+              "label": "暴击伤害"
+            },
+            {
+              "value": "暴击",
+              "label": "暴击"
+            },
+            {
+              "value": "生命",
+              "label": "生命"
+            },
+            {
+              "value": "防御",
+              "label": "防御"
+            },
+            {
+              "value": "共鸣效率",
+              "label": "共鸣效率"
+            },
+            {
+              "value": "冷凝伤害加成",
+              "label": "冷凝伤害加成"
+            },
+            {
+              "value": "热熔伤害加成",
+              "label": "热熔伤害加成"
+            },
+            {
+              "value": "导电伤害加成",
+              "label": "导电伤害加成"
+            },
+            {
+              "value": "气动伤害加成",
+              "label": "气动伤害加成"
+            },
+            {
+              "value": "衍射伤害加成",
+              "label": "衍射伤害加成"
+            },
+            {
+              "value": "湮灭伤害加成",
+              "label": "湮灭伤害加成"
+            }
+          ],
+          "help": "需重构为的目标主属性名称。"
+        }
+      ],
+      "defaults": {
+        "targetMainStat": "攻击"
+      }
+    },
+    {
+      "id": "five-to-one",
+      "name": "数据坞五合一",
+      "category": "声骸管理",
+      "description": "1:1 对齐 OK-WW FiveToOneTask：17 套装 × 13 主属性规则批量合成未勾选主属性的 1C/3C/4C 声骸。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "大世界",
+      "effects": "打开数据坞批量融合界面，按套装与主属性保留规则逐批执行五合一。",
+      "limits": "仅简/繁中 16:9；主属性列表识别数量不为 16 时立即中止。",
+      "paramsSchema": [],
+      "defaults": {}
+    },
+    {
+      "id": "farm-map",
+      "name": "星标路线大世界锄地",
+      "category": "声骸刷取",
+      "description": "1:1 对齐 OK-WW FarmMapTask / BigMap：从大地图钻石起点按星标最近邻路线自动巡航打怪与拾取声骸。",
+      "retryable": false,
+      "needsGame": true,
+      "resident": false,
+      "page": "大地图（已标记 1 个钻石起点 + 至少 2 个星标）",
+      "effects": "记录大地图星标并按最近邻巡航，遇敌自动战斗，战后 YOLO 搜索吸收声骸。",
+      "limits": "需提前在大地图放置钻石与星标标记；使用通用跨帧圆环掩码定位。",
+      "paramsSchema": [
+        {
+          "key": "maxStars",
+          "label": "最大星标点数",
+          "type": "integer",
+          "default": 200,
+          "min": 1,
+          "max": 500,
+          "step": 1,
+          "help": "单次最多访问的星标数量。"
+        }
+      ],
+      "defaults": {
+        "maxStars": 200
+      }
+    },
+    {
+      "id": "diagnosis",
+      "name": "只读性能与状态诊断",
+      "category": "诊断",
+      "description": "1:1 对齐 OK-WW DiagnosisTask：只读采样帧率、OCR 耗时、分辨率、当前角色、CD 与协奏值。",
+      "retryable": true,
+      "needsGame": true,
+      "resident": false,
+      "page": "大世界编队界面",
+      "effects": "仅采集并输出诊断监视变量，不发送任何输入。",
+      "limits": "纯只读，不会修改游戏状态。",
+      "paramsSchema": [
+        {
+          "key": "maxFrames",
+          "label": "采样帧数",
+          "type": "integer",
+          "default": 10,
+          "min": 1,
+          "max": 10000,
+          "step": 1,
+          "help": "诊断采样的帧数上限。"
+        }
+      ],
+      "defaults": {
+        "maxFrames": 10
+      }
+    }
+  ],
+  "presets": [
+    {
+      "id": "daily-claim",
+      "name": "日常领奖",
+      "tasks": [
+        "claim-daily"
+      ],
+      "options": {
+        "claim-daily": {
+          "claimTasks": true,
+          "claimMilestones": true,
+          "returnToWorld": true
+        }
+      },
+      "page": "大世界或索拉指南",
+      "effects": "进入索拉指南活跃度页，仅领取已达成的日常与里程碑奖励后返回大世界。",
+      "limits": "不消耗波片、不领邮件；结果不明时立即停止且不重试。"
+    },
+    {
+      "id": "daily-full",
+      "name": "日常与福利",
+      "tasks": [
+        "claim-mail",
+        "claim-radio",
+        "claim-daily"
+      ],
+      "options": {
+        "claim-mail": {
+          "claimAll": true,
+          "returnToWorld": true
+        },
+        "claim-radio": {
+          "returnToWorld": true
+        },
+        "claim-daily": {
+          "claimTasks": true,
+          "claimMilestones": true,
+          "returnToWorld": true
+        }
+      },
+      "page": "大世界",
+      "effects": "依次领取邮件附件、先约电台免费奖励与日常活跃度奖励。",
+      "limits": "不消耗波片、不点击任何付费解锁或购买按钮；结果不明时立即停止。"
+    },
+    {
+      "id": "daily-simulation",
+      "name": "模拟日常",
+      "tasks": [
+        "farm-simulation",
+        "claim-daily"
+      ],
+      "options": {
+        "farm-simulation": {
+          "target": "贝币",
+          "maxRuns": 1,
+          "staminaLimit": 40,
+          "reserveStamina": 0,
+          "doubleClaim": false,
+          "returnToWorld": true
+        },
+        "claim-daily": {
+          "claimTasks": true,
+          "claimMilestones": true,
+          "returnToWorld": true
+        }
+      },
+      "page": "大世界",
+      "effects": "刷取 1 次贝币模拟领域（40 波片），随后领取日常活跃度奖励。",
+      "limits": "单次消耗 40 波片；遇补充结晶或消耗星声弹窗立即停止。"
+    },
+    {
+      "id": "daily-tacet",
+      "name": "无音区日常",
+      "tasks": [
+        "farm-tacet",
+        "claim-daily"
+      ],
+      "options": {
+        "farm-tacet": {
+          "targetName": "",
+          "maxRuns": 1,
+          "staminaLimit": 60,
+          "reserveStamina": 0,
+          "doubleClaim": false,
+          "returnToWorld": true
+        },
+        "claim-daily": {
+          "claimTasks": true,
+          "claimMilestones": true,
+          "returnToWorld": true
+        }
+      },
+      "page": "大世界",
+      "effects": "刷取 1 次无音区（60 波片），随后领取日常活跃度奖励。",
+      "limits": "单次消耗 60 波片；未指定套装名时默认选择列表首项。"
+    },
+    {
+      "id": "cultivation-auto",
+      "name": "培养刷取日常",
+      "tasks": [
+        "cultivation",
+        "claim-daily"
+      ],
+      "options": {
+        "cultivation": {
+          "targetCharacter": "",
+          "farmAscension": true,
+          "farmSkill": true,
+          "farmWeeklyBoss": true,
+          "farmEchoSet": false,
+          "claimFreeNestsFirst": true,
+          "overflowMode": "tacet",
+          "overflowTarget": "",
+          "maxRuns": 4,
+          "staminaLimit": 240,
+          "reserveStamina": 0,
+          "doubleClaim": false,
+          "previewOnly": false,
+          "teamPreset": "team1"
+        },
+        "claim-daily": {
+          "claimTasks": true,
+          "claimMilestones": true,
+          "returnToWorld": true
+        }
+      },
+      "page": "大世界",
+      "effects": "自动刷取当前培养目标缺口（用尽后剩余波片转刷无音区），完成后领取日常活跃度奖励。",
+      "limits": "周本 0/3 自动跳过；遇补充结晶或消耗星声弹窗立即停止。"
+    },
+    {
+      "id": "cultivation-preview",
+      "name": "培养缺口预览",
+      "tasks": [
+        "cultivation"
+      ],
+      "options": {
+        "cultivation": {
+          "previewOnly": true,
+          "maxRuns": 3,
+          "staminaLimit": 120,
+          "reserveStamina": 0,
+          "doubleClaim": false
+        }
+      },
+      "page": "索拉指南 / 培养目标",
+      "effects": "只读检查培养目标中的材料缺口与周本次数状态并输出摘要。",
+      "limits": "不进入副本，不消耗任何波片。"
+    },
+    {
+      "id": "weekly-full",
+      "name": "周常预设",
+      "tasks": [
+        "weekly-garden",
+        "weekly-wastes"
+      ],
+      "options": {
+        "weekly-garden": {
+          "claimWeeklyReward": false,
+          "maxStages": 15,
+          "returnToWorld": true
+        },
+        "weekly-wastes": {
+          "upperTeamPreset": "team1",
+          "lowerTeamPreset": "team3",
+          "maxDurationMs": 180000
+        }
+      },
+      "page": "大世界 / 索拉指南 / 周期挑战",
+      "effects": "检查并执行周常乐园（千道门扉的异想）与冥歌海墟上下半场挑战。",
+      "limits": "默认不自动领取周常积分奖励。"
+    }
+  ],
+  "defaultConfig": {
+    "gamePath": "",
+    "tasks": []
+  }
+}
